@@ -1,0 +1,18 @@
+# Шаблон robots.txt для переноса на боевой домен клиники
+User-agent: *
+Allow: /
+
+# Разрешение AI-поисковикам (GEO / AEO)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://devinci192.github.io/flower-demos/hollywood/sitemap.xml
