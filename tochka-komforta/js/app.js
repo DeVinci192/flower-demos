@@ -515,8 +515,7 @@ function bootstrap() {
       `;
 
     programModalBody.innerHTML = `
-      <img class="modal-photo" src="${item.image}" width="800" height="500" alt="${item.imageAlt}">
-      <span class="field-hint">Иллюстративное фото — на готовом сайте заменим на снимки вашего кабинета.</span>
+      <img class="modal-photo" src="${item.image}" width="700" height="500" alt="${item.imageAlt}">
       <div class="program-top-meta">
         <span class="program-zone-tag">${item.zoneLabel}</span>
         <span class="num">${item.durationLabel}</span>
