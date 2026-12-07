@@ -15,6 +15,7 @@ export const STUDIO_INFO = Object.freeze({
   phoneDisplay: '+7 (928) 350-20-75',
   phoneHref: 'tel:+79283502075',
   whatsappPhone: '79283502075',
+  maxUrl: 'https://web.max.ru/', // На рабочем сайте замените на персональную ссылку https://max.ru/u/...
   telegramShareBase: 'https://t.me/share/url',
   yandexOrgUrl: 'https://yandex.ru/maps/org/tochka_komforta/176995550915/',
   yandexReviewsUrl: 'https://yandex.ru/maps/org/tochka_komforta/176995550915/reviews/',

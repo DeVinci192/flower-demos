@@ -83,7 +83,8 @@ function buildWidgetMarkup(prefix, upcomingDays) {
     <div class="booking-summary-box" data-summary></div>
 
     <div class="booking-submit-row">
-      <button class="btn btn-primary" type="button" data-action="whatsapp">Отправить в WhatsApp</button>
+      <button class="btn btn-primary" type="button" data-action="max">Записаться через MAX</button>
+      <button class="btn btn-secondary" type="button" data-action="whatsapp">Отправить в WhatsApp</button>
       <button class="btn btn-secondary" type="button" data-action="copy">Скопировать для Telegram</button>
       <button class="btn btn-secondary" type="button" data-action="dikidi">Онлайн-окно DIKIDI</button>
       <a class="btn btn-ghost" href="${STUDIO_INFO.phoneHref}">Позвонить ${STUDIO_INFO.phoneDisplay}</a>
@@ -91,8 +92,8 @@ function buildWidgetMarkup(prefix, upcomingDays) {
 
     <p class="inline-status" data-status role="status" aria-live="polite"></p>
     <p class="booking-note">
-      Кнопка сразу собирает готовый текст заявки для WhatsApp или Telegram.
-      На рабочем сайте подключим мгновенные уведомления в ваш Telegram и виджет DIKIDI.
+      Кнопка сразу собирает готовый текст заявки для MAX, WhatsApp или Telegram.
+      На рабочем сайте подключим прямую ссылку на профиль MAX, уведомления в Telegram и виджет DIKIDI.
     </p>
   `;
 }
@@ -269,6 +270,18 @@ export function mountBookingWidget(container, { prefix, upcomingDays, onOpenDiki
         dayLabel: day.label,
         slot: state.waitlist ? 'Лист ожидания' : state.slot
       });
+      return;
+    }
+
+    if (action === 'max') {
+      const ok = await onCopyText(message);
+      window.open(STUDIO_INFO.maxUrl, '_blank', 'noopener,noreferrer');
+      showStatus(
+        'ok',
+        ok
+          ? `Текст заявки скопирован и открыт MAX. Найдите контакт ${STUDIO_INFO.phoneDisplay} и вставьте сообщение (на рабочем сайте подключим прямую ссылку профиля MAX).`
+          : `Открыт MAX — напишите на номер ${STUDIO_INFO.phoneDisplay} с выбранной программой и временем.`
+      );
       return;
     }
 

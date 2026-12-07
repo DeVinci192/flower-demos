@@ -308,6 +308,7 @@ function initCertificates() {
   const recipientInput = document.getElementById('cert-recipient');
   const previewEl = document.getElementById('cert-preview');
   const waLink = document.getElementById('cert-wa-link');
+  const maxBtn = document.getElementById('cert-max-btn');
   const copyBtn = document.getElementById('cert-copy-btn');
   const statusEl = document.getElementById('cert-status');
 
@@ -354,6 +355,16 @@ function initCertificates() {
   recipientInput.addEventListener('input', () => {
     state.recipientName = recipientInput.value;
     syncPreview();
+  });
+
+  maxBtn.addEventListener('click', async () => {
+    const msg = composeCertificateMessage({ preset: getPreset(), recipientName: state.recipientName });
+    const ok = await copyToClipboard(msg);
+    window.open(STUDIO_INFO.maxUrl, '_blank', 'noopener,noreferrer');
+    statusEl.className = 'inline-status is-ok';
+    statusEl.textContent = ok
+      ? `Текст заказа скопирован и открыт MAX — вставьте сообщение в чат с ${STUDIO_INFO.phoneDisplay}.`
+      : `Открыт MAX — напишите на номер ${STUDIO_INFO.phoneDisplay}, чтобы оформить сертификат.`;
   });
 
   copyBtn.addEventListener('click', async () => {
