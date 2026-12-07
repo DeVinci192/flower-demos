@@ -91,8 +91,8 @@ function buildWidgetMarkup(prefix, upcomingDays) {
 
     <p class="inline-status" data-status role="status" aria-live="polite"></p>
     <p class="booking-note">
-      В демо-версии кнопки сразу формируют готовое сообщение без имитации отправки на сервер.
-      На боевом сайте заявки дополнительно приходят напрямую в ваш Telegram и синхронизируются с DIKIDI.
+      Кнопка сразу собирает готовый текст заявки для WhatsApp или Telegram.
+      На рабочем сайте подключим мгновенные уведомления в ваш Telegram и виджет DIKIDI.
     </p>
   `;
 }

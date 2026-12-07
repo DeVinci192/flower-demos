@@ -74,8 +74,8 @@
 }
 
 .btn-compact {
-  min-height: 40px;
-  padding: 8px 16px;
+  min-height: 44px;
+  padding: 10px 16px;
 }
 
 .btn-full {
@@ -110,6 +110,8 @@
 .brand-lockup {
   display: inline-flex;
   flex-direction: column;
+  justify-content: center;
+  min-height: 44px;
   gap: 2px;
   white-space: nowrap;
 }
@@ -419,8 +421,8 @@
 }
 
 .price-mode-btn {
-  min-height: 40px;
-  padding: 8px 16px;
+  min-height: 44px;
+  padding: 10px 16px;
   border-radius: 3px;
   font-size: var(--text-sm);
   font-weight: 500;
@@ -442,8 +444,9 @@
 }
 
 .zone-btn {
-  min-height: 40px;
-  padding: 8px 14px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 14px;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-btn);
   background-color: var(--bg-elevated);
@@ -536,9 +539,12 @@
 }
 
 .text-action-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: var(--text-sm);
   color: var(--ink-secondary);
-  padding-block: 6px;
+  padding-inline: 4px;
   border-bottom: 1px solid transparent;
   transition: color var(--dur-fast), border-color var(--dur-fast);
 }
@@ -981,8 +987,9 @@
 
 .day-btn,
 .slot-btn {
-  min-height: 42px;
-  padding: 8px 14px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 14px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-btn);
   background-color: var(--bg-canvas);
@@ -1133,6 +1140,12 @@
 
 .contact-val {
   font-size: var(--text-base);
+}
+
+.contact-val a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .contact-sub {
@@ -1315,8 +1328,8 @@
 }
 
 .dialog-close {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1458,7 +1471,27 @@
 
   .program-row {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 10px;
+    padding-block: 16px;
+  }
+
+  .loyalty-card {
+    padding: 20px 16px;
+  }
+
+  .stamps-row {
+    gap: 8px;
+  }
+
+  .stamp-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .footer-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 
   .visit-step {

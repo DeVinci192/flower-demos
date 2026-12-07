@@ -111,8 +111,29 @@ function initDialogManager() {
     });
   });
 
+  const FOCUSABLE_SELECTOR =
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+  function trapFocus(event) {
+    if (!active || event.key !== 'Tab') return;
+    const focusables = Array.from(active.querySelectorAll(FOCUSABLE_SELECTOR)).filter(
+      (el) => el.offsetParent !== null
+    );
+    if (focusables.length === 0) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && active) closeAll();
+    else trapFocus(e);
   });
 
   return { openDialog, closeAll };
@@ -352,6 +373,7 @@ function initCertificates() {
 
 function initFaq() {
   const listEl = document.getElementById('faq-list');
+  if (!listEl || listEl.children.length > 0) return;
   listEl.innerHTML = FAQ_ITEMS.map(
     (item, idx) => `
       <details class="faq-item"${idx === 0 ? ' open' : ''}>
