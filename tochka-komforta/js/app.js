@@ -146,8 +146,12 @@ function initProgramsCatalog({ onOpenDetails, onSelectBooking }) {
   const tabsEl = document.getElementById('zone-tabs');
   const listEl = document.getElementById('programs-list');
   const countEl = document.getElementById('programs-count');
+  const moreWrap = document.getElementById('programs-more-wrap');
+  const moreBtn = document.getElementById('programs-more-btn');
 
-  const state = { zone: 'all', mode: 'single' };
+  const MOBILE_LIMIT = 5;
+  const mobileQuery = window.matchMedia('(max-width: 768px)');
+  const state = { zone: 'all', mode: 'single', expanded: false };
 
   function renderTabs() {
     tabsEl.innerHTML = ZONES.map((z) => {
@@ -168,10 +172,15 @@ function initProgramsCatalog({ onOpenDetails, onSelectBooking }) {
     const items = PROGRAMS.filter((p) => state.zone === 'all' || p.zone === state.zone);
     const n = items.length;
     const noun = n === 1 ? 'программа' : n >= 2 && n <= 4 ? 'программы' : 'программ';
-    countEl.textContent = `Найдено: ${n} ${noun}`;
+    const shouldCollapse = mobileQuery.matches && state.zone === 'all' && !state.expanded && n > MOBILE_LIMIT;
+    const hiddenCount = shouldCollapse ? n - MOBILE_LIMIT : 0;
+
+    countEl.textContent = shouldCollapse
+      ? `Показано ${MOBILE_LIMIT} из ${n} ${noun}`
+      : `Найдено: ${n} ${noun}`;
 
     listEl.innerHTML = items
-      .map((item) => {
+      .map((item, idx) => {
         const { isCourse, price, savings } = getProgramPricing(item, state.mode);
         let subPriceHtml = '';
 
@@ -186,9 +195,10 @@ function initProgramsCatalog({ onOpenDetails, onSelectBooking }) {
         }
 
         const effectiveMode = isCourse ? 'course' : 'single';
+        const collapsedClass = shouldCollapse && idx >= MOBILE_LIMIT ? ' is-collapsed-item' : '';
 
         return `
-          <article class="program-row">
+          <article class="program-row${collapsedClass}">
             <div class="program-main">
               <div class="program-top-meta">
                 <span class="program-zone-tag">${item.zoneLabel}</span>
@@ -211,6 +221,18 @@ function initProgramsCatalog({ onOpenDetails, onSelectBooking }) {
         `;
       })
       .join('');
+
+    if (moreWrap && moreBtn) {
+      const showToggle = mobileQuery.matches && state.zone === 'all' && n > MOBILE_LIMIT;
+      moreWrap.hidden = !showToggle;
+      if (showToggle) {
+        moreBtn.setAttribute('aria-expanded', String(state.expanded));
+        const remNoun = hiddenCount === 1 ? 'программу' : hiddenCount >= 2 && hiddenCount <= 4 ? 'программы' : 'программ';
+        moreBtn.textContent = state.expanded
+          ? 'Свернуть до 5 программ'
+          : `Показать ещё ${hiddenCount} ${remNoun}`;
+      }
+    }
   }
 
   modeBtns.forEach((btn) => {
@@ -229,9 +251,21 @@ function initProgramsCatalog({ onOpenDetails, onSelectBooking }) {
     const btn = e.target.closest('[data-zone]');
     if (!btn) return;
     state.zone = btn.dataset.zone;
+    state.expanded = false;
     renderTabs();
     renderPrograms();
   });
+
+  if (moreBtn) {
+    moreBtn.addEventListener('click', () => {
+      state.expanded = !state.expanded;
+      renderPrograms();
+    });
+  }
+
+  if (typeof mobileQuery.addEventListener === 'function') {
+    mobileQuery.addEventListener('change', renderPrograms);
+  }
 
   listEl.addEventListener('click', (e) => {
     const det = e.target.closest('[data-details]');
