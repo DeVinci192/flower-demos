@@ -1,0 +1,1438 @@
+/* ==========================================================================
+   Компоненты и секции сайта «Тепло» (Ставрополь, демо)
+   Разная композиция для каждого раздела, без шаблонных карточек и пилюль.
+   ========================================================================== */
+
+/* --- Кнопки в характере бренда ------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-in);
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: var(--radius-btn);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-align: center;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background-color: var(--brand);
+  color: var(--ink-on-brand);
+  border: 1px solid var(--brand);
+}
+
+.btn-primary:hover {
+  background-color: var(--brand-hover);
+  border-color: var(--brand-hover);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--ink-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-surface);
+  border-color: var(--ink-primary);
+}
+
+.btn-ghost {
+  padding-inline: 0;
+  min-height: 44px;
+  color: var(--brand);
+  border-bottom: 1px solid var(--brand-border);
+  border-radius: 0;
+}
+
+.btn-ghost:hover {
+  color: var(--brand-hover);
+  border-bottom-color: var(--brand-hover);
+}
+
+.btn-dark-outline {
+  background-color: transparent;
+  color: var(--ink-on-dark);
+  border: 1px solid rgba(244, 237, 228, 0.35);
+}
+
+.btn-dark-outline:hover {
+  background-color: rgba(244, 237, 228, 0.1);
+  border-color: var(--ink-on-dark);
+}
+
+.btn-compact {
+  min-height: 40px;
+  padding: 9px 18px;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* --- Шапка --------------------------------------------------------------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header-height);
+  background-color: rgba(246, 241, 234, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.site-header.is-scrolled {
+  border-bottom-color: var(--border-subtle);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-between);
+  height: 100%;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.brand-meta {
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.main-nav a {
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  padding-block: 6px;
+  position: relative;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.main-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--brand);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible {
+  color: var(--ink-primary);
+}
+
+.main-nav a:hover::after {
+  transform: scaleX(1);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-phone {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.header-phone:hover {
+  color: var(--brand);
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-btn);
+  color: var(--ink-primary);
+}
+
+/* Мобильное выдвижное меню */
+.mobile-nav-panel {
+  position: fixed;
+  inset: var(--header-height) 0 0 0;
+  z-index: 48;
+  background-color: var(--bg-canvas);
+  padding: 24px var(--container-pad) 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  border-top: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sheet);
+  transform: translateY(-12px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out), visibility var(--dur-base);
+}
+
+.mobile-nav-panel.is-open {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-nav-links {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-nav-links a {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.35;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.mobile-nav-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* --- Секция 1: Первый экран (асимметричный разворот 46/54) --------------- */
+
+.hero-section {
+  padding-block: clamp(28px, 4.5vw, 56px) var(--space-section);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: clamp(32px, 5vw, 68px);
+  align-items: center;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-between);
+}
+
+.hero-lead {
+  font-size: var(--text-lg);
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  max-width: 46ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  padding-top: var(--space-in);
+}
+
+.hero-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin-top: 12px;
+  padding-top: var(--space-between);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.hero-fact dt {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.hero-fact dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.hero-media {
+  position: relative;
+  padding-left: 36px;
+  padding-bottom: 28px;
+}
+
+.hero-photo-main {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-media);
+  background-color: var(--bg-surface);
+}
+
+.hero-photo-inset {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 38%;
+  max-width: 210px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radius-media);
+  border: 6px solid var(--bg-canvas);
+  background-color: var(--bg-surface);
+}
+
+/* --- Общие ритмы секций -------------------------------------------------- */
+
+.section-block {
+  padding-block: var(--space-section);
+}
+
+.section-surface {
+  background-color: var(--bg-surface);
+}
+
+.section-dark {
+  background-color: var(--bg-dark);
+  color: var(--ink-on-dark);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-between);
+  margin-bottom: var(--space-between-lg);
+}
+
+.section-head-text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 58ch;
+}
+
+.section-subtitle {
+  color: var(--ink-secondary);
+  font-size: var(--text-base);
+}
+
+.section-dark .section-subtitle {
+  color: var(--ink-on-dark-muted);
+}
+
+/* --- Секция 2: Каталог процедур (карточки для выбора и сравнения) -------- */
+
+.catalog-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px var(--space-between);
+  padding-bottom: var(--space-between);
+  margin-bottom: var(--space-between);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.category-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-in);
+}
+
+.tab-btn {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--border-subtle);
+  background-color: transparent;
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  transition: background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+}
+
+.tab-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
+.tab-btn.is-active {
+  background-color: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--ink-on-dark);
+}
+
+.duration-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+}
+
+.duration-select {
+  min-height: 40px;
+  padding: 6px 32px 6px 12px;
+  font-size: var(--text-base);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-btn);
+  background-color: var(--bg-elevated);
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+
+.procedures-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px var(--space-between);
+}
+
+.procedure-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+
+.procedure-card:hover {
+  border-color: var(--border-strong);
+}
+
+.procedure-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--bg-surface);
+}
+
+.procedure-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms var(--ease-out);
+}
+
+.procedure-card:hover .procedure-media img {
+  transform: scale(1.03);
+}
+
+.procedure-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+  padding: 20px;
+}
+
+.procedure-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+.procedure-desc {
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  line-height: 1.5;
+  flex: 1;
+}
+
+.procedure-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  margin-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.procedure-price {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.procedure-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.procedure-link {
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  border-bottom: 1px solid transparent;
+  padding-block: 4px;
+  transition: color var(--dur-fast), border-color var(--dur-fast);
+}
+
+.procedure-link:hover {
+  color: var(--ink-primary);
+  border-bottom-color: var(--ink-primary);
+}
+
+.procedure-book-btn {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--brand);
+  padding: 6px 12px;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-btn);
+  transition: background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+}
+
+.procedure-book-btn:hover {
+  background-color: var(--brand);
+  border-color: var(--brand);
+  color: var(--ink-on-brand);
+}
+
+.catalog-empty {
+  padding: 40px 24px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.catalog-empty[hidden] {
+  display: none;
+}
+
+/* --- Секция 3: Атмосфера и ход визита (тёмный редакционный разворот) ----- */
+
+.visit-top {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 4.5vw, 60px);
+  align-items: end;
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+.visit-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.visit-interior-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--radius-media);
+  background-color: var(--bg-dark-elevated);
+}
+
+.visit-steps {
+  border-top: 1px solid var(--border-dark);
+}
+
+.visit-step {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 16px 28px;
+  align-items: baseline;
+  padding-block: 24px;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.visit-step-num {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  color: var(--ink-on-dark-muted);
+  line-height: 1;
+}
+
+.visit-step-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.visit-step-text {
+  font-size: var(--text-sm);
+  color: var(--ink-on-dark-muted);
+  line-height: 1.55;
+}
+
+/* --- Секция 4: Подарочные сертификаты (конструктор + живое превью) ------- */
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+}
+
+.cert-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-in);
+}
+
+.field-label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.segmented-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-in);
+}
+
+.choice-btn {
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-btn);
+  background-color: var(--bg-elevated);
+  text-align: left;
+  font-size: var(--text-sm);
+  color: var(--ink-primary);
+  transition: border-color var(--dur-fast), background-color var(--dur-fast), color var(--dur-fast);
+}
+
+.choice-btn:hover {
+  border-color: var(--ink-primary);
+}
+
+.choice-btn.is-selected {
+  background-color: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--ink-on-dark);
+}
+
+.cert-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-in);
+}
+
+.cert-option-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-btn);
+  background-color: var(--bg-elevated);
+  text-align: left;
+  transition: border-color var(--dur-fast), background-color var(--dur-fast);
+}
+
+.cert-option-btn:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.cert-option-btn:hover {
+  border-color: var(--border-strong);
+}
+
+.cert-option-btn.is-selected {
+  border-color: var(--brand);
+  background-color: var(--brand-tint);
+}
+
+.cert-option-title {
+  font-weight: 500;
+  font-size: var(--text-sm);
+  color: var(--ink-primary);
+}
+
+.cert-option-sub {
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+  line-height: 1.35;
+}
+
+.text-input,
+.text-select,
+.text-area {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  font-size: var(--text-base); /* минимум 16px на всех экранах */
+  color: var(--ink-primary);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-btn);
+  transition: border-color var(--dur-fast);
+}
+
+.text-input:focus,
+.text-select:focus,
+.text-area:focus {
+  border-color: var(--brand);
+}
+
+.text-input.is-invalid,
+.text-select.is-invalid {
+  border-color: var(--status-error);
+  background-color: var(--status-error-bg);
+}
+
+.text-area {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.field-error {
+  font-size: var(--text-xs);
+  color: var(--status-error);
+  min-height: 18px;
+}
+
+.cert-inputs-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Живое превью самого сертификата */
+.cert-preview-wrap {
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+}
+
+.cert-card-paper {
+  position: relative;
+  padding: clamp(28px, 4vw, 44px);
+  background: linear-gradient(155deg, #fbf7f0 0%, #f1e8db 100%);
+  border: 1px solid rgba(35, 29, 26, 0.22);
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 360px;
+  gap: 28px;
+}
+
+.cert-card-paper::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(142, 74, 51, 0.28);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.cert-paper-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.cert-paper-brand {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.cert-paper-format {
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+}
+
+.cert-paper-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cert-paper-kicker {
+  font-size: var(--text-sm);
+  color: var(--brand);
+}
+
+.cert-paper-value {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+.cert-paper-recipient {
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  margin-top: 4px;
+}
+
+.cert-paper-note {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--ink-primary);
+}
+
+.cert-paper-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+}
+
+.inline-status {
+  font-size: var(--text-sm);
+  padding: 10px 14px;
+  border-radius: var(--radius-btn);
+  display: none;
+}
+
+.inline-status.is-ok {
+  display: block;
+  background-color: var(--status-ok-bg);
+  color: var(--status-ok);
+}
+
+.inline-status.is-error {
+  display: block;
+  background-color: var(--status-error-bg);
+  color: var(--status-error);
+}
+
+/* --- Секция 5: Запись онлайн и через мессенджеры ------------------------- */
+
+.booking-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(32px, 5vw, 68px);
+  align-items: start;
+}
+
+.booking-channels {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.channel-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.channel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.channel-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.channel-title {
+  font-weight: 500;
+  font-size: var(--text-base);
+}
+
+.channel-desc {
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+}
+
+.booking-panel {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: clamp(20px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.days-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-in);
+}
+
+.day-btn,
+.slot-btn {
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-btn);
+  background-color: var(--bg-canvas);
+  font-size: var(--text-sm);
+  transition: background-color var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+}
+
+.day-btn:hover,
+.slot-btn:hover {
+  border-color: var(--ink-primary);
+}
+
+.day-btn.is-selected,
+.slot-btn.is-selected {
+  background-color: var(--brand);
+  border-color: var(--brand);
+  color: var(--ink-on-brand);
+}
+
+.slots-area {
+  min-height: 56px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-in);
+}
+
+.slots-loading {
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.slots-loading::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--brand);
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.slots-empty-box {
+  width: 100%;
+  padding: 14px 16px;
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-btn);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+}
+
+.waitlist-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-sm);
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+
+.waitlist-label input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--brand);
+}
+
+.booking-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.booking-summary-box {
+  padding: 16px;
+  background-color: var(--bg-canvas);
+  border-left: 3px solid var(--brand);
+  border-radius: 0 var(--radius-btn) var(--radius-btn) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--text-sm);
+}
+
+.booking-summary-price {
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.booking-submit-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.booking-note {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+/* --- Секция 6: Контакты и маршрут (Ставрополь) --------------------------- */
+
+.contacts-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: start;
+}
+
+.contacts-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-subtle);
+  margin-block: 24px;
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 12px 20px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.contact-label {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  padding-top: 2px;
+}
+
+.contact-val {
+  font-size: var(--text-base);
+  color: var(--ink-primary);
+}
+
+.contact-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+}
+
+.contacts-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.map-frame-box {
+  position: relative;
+  min-height: 380px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background-color: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.map-visual {
+  position: relative;
+  height: 360px;
+  background-color: #ece3d7;
+  overflow: hidden;
+}
+
+.map-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.map-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  filter: sepia(0.12) saturate(0.9);
+}
+
+.map-load-btn {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sheet);
+}
+
+.map-caption {
+  padding: 14px 18px;
+  background-color: var(--bg-elevated);
+  border-top: 1px solid var(--border-subtle);
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* --- Футер --------------------------------------------------------------- */
+
+.site-footer {
+  background-color: var(--bg-dark);
+  color: var(--ink-on-dark);
+  padding-block: 48px 36px;
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 28px;
+  font-size: var(--text-sm);
+  color: var(--ink-on-dark-muted);
+}
+
+.footer-nav a:hover {
+  color: var(--ink-on-dark);
+}
+
+.footer-bottom {
+  padding-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: var(--text-xs);
+  color: var(--ink-on-dark-muted);
+  line-height: 1.5;
+}
+
+/* --- Парящие окна: Drawer записи и Modal процедуры ----------------------- */
+
+.overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background-color: rgba(35, 29, 26, 0.56);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-base) var(--ease-out), visibility var(--dur-base);
+}
+
+.overlay-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 100;
+  width: min(640px, calc(100% - 24px));
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background-color: var(--bg-elevated);
+  border-radius: var(--radius-drawer);
+  box-shadow: var(--shadow-float);
+  transform: translate(-50%, -48%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out), visibility var(--dur-base);
+}
+
+.modal-dialog.is-open {
+  transform: translate(-50%, -50%);
+  opacity: 1;
+  visibility: visible;
+}
+
+.drawer-dialog {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  width: min(520px, 100%);
+  overflow-y: auto;
+  background-color: var(--bg-elevated);
+  box-shadow: var(--shadow-float);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform var(--dur-base) var(--ease-out), visibility var(--dur-base);
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-dialog.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 0;
+  background-color: var(--bg-elevated);
+  z-index: 2;
+}
+
+.dialog-close {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--border-subtle);
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--ink-primary);
+}
+
+.dialog-close:hover {
+  border-color: var(--ink-primary);
+  background-color: var(--bg-surface);
+}
+
+.dialog-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.modal-photo {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--radius-media);
+}
+
+.modal-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal-bullets li {
+  position: relative;
+  padding-left: 18px;
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+}
+
+.modal-bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 7px;
+  height: 1px;
+  background-color: var(--brand);
+}
+
+.widget-preview-card {
+  padding: 18px;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-btn);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: var(--text-sm);
+}
+
+/* --- Адаптивность (планшет и мобильный 390px) ---------------------------- */
+
+@media (max-width: 1024px) {
+  .main-nav,
+  .header-phone {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .hero-grid,
+  .visit-top,
+  .cert-grid,
+  .booking-layout,
+  .contacts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .procedures-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cert-preview-wrap {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding-block: 20px var(--space-section-lg);
+  }
+
+  .hero-media {
+    padding-left: 0;
+    padding-bottom: 0;
+  }
+
+  .hero-photo-main {
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero-photo-inset {
+    display: none;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn-primary {
+    width: 100%;
+  }
+
+  .hero-actions .btn-ghost {
+    align-self: flex-start;
+  }
+
+  .hero-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
+    margin-top: 4px;
+    padding-top: 16px;
+  }
+
+  .hero-fact:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .procedures-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .visit-step {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 8px 16px;
+  }
+
+  .visit-step-text {
+    grid-column: 2;
+  }
+
+  .segmented-row,
+  .cert-options-grid,
+  .cert-inputs-row,
+  .booking-fields-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .header-actions .btn {
+    padding: 8px 14px;
+    min-height: 40px;
+  }
+
+  .brand-meta {
+    display: none;
+  }
+
+  .dialog-head,
+  .dialog-body {
+    padding: 16px;
+  }
+}

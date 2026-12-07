@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Дизайн-система: «Тепло» — СПА и массаж в Ставрополе (демо)
+   Один цвет бренда (обожжённая терракота) + тёплая нейтральная палитра
+   Три уровня отступов: внутри (8px), между (24/12px), секции (80/32px)
+   ========================================================================== */
+
+:root {
+  /* Нейтральная палитра */
+  --bg-canvas: #f6f1ea;
+  --bg-surface: #eae1d6;
+  --bg-elevated: #fbf8f4;
+  --bg-dark: #231d1a;
+  --bg-dark-elevated: #2e2622;
+
+  /* Текст и контраст (WCAG AA/AAA) */
+  --ink-primary: #231d1a;
+  --ink-secondary: #5e534c;
+  --ink-muted: #766a62;
+  --ink-on-dark: #f4ede4;
+  --ink-on-dark-muted: #c2b5aa;
+  --ink-on-brand: #fffbf7;
+
+  /* Один цвет бренда */
+  --brand: #8e4a33;
+  --brand-hover: #733926;
+  --brand-active: #5d2d1d;
+  --brand-tint: rgba(142, 74, 51, 0.1);
+  --brand-border: rgba(142, 74, 51, 0.34);
+
+  /* Границы и статусы */
+  --border-subtle: rgba(35, 29, 26, 0.12);
+  --border-strong: rgba(35, 29, 26, 0.28);
+  --border-dark: rgba(244, 237, 228, 0.16);
+  --status-ok: #2f5b42;
+  --status-ok-bg: rgba(47, 91, 66, 0.1);
+  --status-error: #a63628;
+  --status-error-bg: rgba(166, 54, 40, 0.08);
+
+  /* Типографика (максимум два шрифта) */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Шкала размеров */
+  --text-xs: 0.8125rem;   /* 13px */
+  --text-sm: 0.9375rem;   /* 15px */
+  --text-base: 1rem;      /* 16px — минимум для полей ввода */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-h3: clamp(1.375rem, 1.8vw, 1.65rem);
+  --text-h2: clamp(2.05rem, 3.3vw, 3.1rem);
+  --text-h1: clamp(2.25rem, 4.05vw, 3.65rem);
+
+  /* Три уровня отступов (десктоп) */
+  --space-in: 8px;
+  --space-in-md: 16px;
+  --space-between: 24px;
+  --space-between-lg: 40px;
+  --space-section: 84px;
+  --space-section-lg: 96px;
+
+  /* Контейнер */
+  --container-max: 1200px;
+  --container-pad: clamp(20px, 4vw, 40px);
+  --header-height: 76px;
+
+  /* Скругления (архитектурные, без кнопок-пилюль) */
+  --radius-btn: 4px;
+  --radius-card: 6px;
+  --radius-media: 4px;
+  --radius-drawer: 8px;
+
+  /* Тени — только для парящих элементов (drawer, modal, mobile menu) */
+  --shadow-float: 0 24px 60px rgba(35, 29, 26, 0.22);
+  --shadow-sheet: 0 12px 32px rgba(35, 29, 26, 0.14);
+
+  /* Анимации */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
+  --dur-reveal: 560ms;
+}
+
+@media (max-width: 768px) {
+  :root {
+    /* Три уровня отступов (мобильный: 8 / 12 / 32 px) */
+    --space-in: 8px;
+    --space-in-md: 12px;
+    --space-between: 12px;
+    --space-between-lg: 24px;
+    --space-section: 32px;
+    --space-section-lg: 48px;
+    --header-height: 64px;
+    --container-pad: 16px;
+  }
+}

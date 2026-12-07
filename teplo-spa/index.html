@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тепло — СПА и массаж в Ставрополе (демо-проект)</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%238E4A33'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23F6F1EA'%3E%D0%A2%3C/text%3E%3C/svg%3E"
+  >
+  <meta
+    name="description"
+    content="Восстановительный массаж, коррекция фигуры, СПА-ритуалы и подарочные сертификаты в Ставрополе. Запись через онлайн-сервисы и мессенджеры. Демонстрационный проект."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Golos+Text:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к содержанию</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="#top" aria-label="Тепло — СПА и массаж в Ставрополе">
+        <span class="brand-name">Тепло</span>
+        <span class="brand-meta">Ставрополь, демо</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#procedures">Процедуры</a>
+        <a href="#visit">Как проходит сеанс</a>
+        <a href="#certificates">Сертификаты</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+78652000000">+7 (8652) 00-00-00</a>
+        <button class="btn btn-secondary btn-compact" type="button" data-open-booking>
+          Записаться
+        </button>
+        <button
+          class="menu-toggle"
+          type="button"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav-panel"
+          aria-label="Открыть меню"
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav-panel" id="mobile-nav-panel" aria-hidden="true">
+    <nav class="mobile-nav-links" aria-label="Мобильное меню">
+      <a href="#procedures" data-close-menu>Процедуры и цены</a>
+      <a href="#visit" data-close-menu>Как проходит сеанс</a>
+      <a href="#certificates" data-close-menu>Подарочные сертификаты</a>
+      <a href="#booking" data-close-menu>Онлайн-запись</a>
+      <a href="#contacts" data-close-menu>Адрес и маршрут</a>
+    </nav>
+    <div class="mobile-nav-footer">
+      <button class="btn btn-primary btn-full" type="button" data-open-booking data-close-menu>
+        Выбрать процедуру и время
+      </button>
+      <a class="btn btn-secondary btn-full" href="tel:+78652000000">
+        Позвонить +7 (8652) 00-00-00
+      </a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Секция 1: Первый экран -->
+    <section class="hero-section" id="top">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1>СПА и массаж в Ставрополе — снять зажимы и восстановить силы</h1>
+          <p class="hero-lead">
+            Восстановительный массаж, коррекция фигуры и тёплые СПА-ритуалы от 2 000 ₽.
+            Принимаем ежедневно с 10:00 до 21:00 по предварительной записи.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" data-open-booking>
+              Выбрать процедуру и время
+            </button>
+            <a class="btn btn-ghost" href="#booking">
+              Написать в Telegram или WhatsApp
+            </a>
+          </div>
+
+          <dl class="hero-facts">
+            <div class="hero-fact">
+              <dt>Стоимость сеанса</dt>
+              <dd>От 2 000 ₽</dd>
+            </div>
+            <div class="hero-fact">
+              <dt>Длительность</dt>
+              <dd>От 45 до 120 минут</dd>
+            </div>
+            <div class="hero-fact">
+              <dt>Формат проекта</dt>
+              <dd>Демо для салона в Ставрополе</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-media">
+          <img
+            class="hero-photo-main"
+            src="assets/img/hero-massage.jpg"
+            width="900"
+            height="1125"
+            alt="Сеанс восстановительного массажа спины в тёплом кабинете СПА-салона"
+            fetchpriority="high"
+            decoding="async"
+          >
+          <img
+            class="hero-photo-inset"
+            src="assets/img/hero-stones.jpg"
+            width="480"
+            height="480"
+            alt="Тёплые базальтовые камни и флакон натурального масла на льняной салфетке"
+            loading="eager"
+            decoding="async"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 2: Каталог процедур -->
+    <section class="section-block" id="procedures">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-text">
+            <h2>Процедуры и цены</h2>
+            <p class="section-subtitle">
+              Откройте любую программу, чтобы посмотреть состав сеанса, или сразу передайте её в запись.
+              Цены указаны как демонстрационный прайс для Ставрополя.
+            </p>
+          </div>
+          <p class="section-subtitle" id="catalog-count" aria-live="polite"></p>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="category-tabs" role="tablist" aria-label="Направления процедур" id="category-tabs"></div>
+          <label class="duration-filter" for="duration-filter">
+            <span>Длительность</span>
+            <select class="duration-select" id="duration-filter">
+              <option value="all">Любая</option>
+              <option value="short">До 60 минут</option>
+              <option value="long">От 75 минут</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="procedures-grid" id="procedures-grid"></div>
+
+        <div class="catalog-empty" id="catalog-empty" hidden>
+          <h3>По выбранному фильтру программ нет</h3>
+          <p class="section-subtitle">
+            В этой категории нет сеансов выбранной длительности. Сбросьте фильтр, чтобы увидеть все доступные процедуры.
+          </p>
+          <button class="btn btn-secondary btn-compact" type="button" id="reset-catalog-filters">
+            Показать все процедуры
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 3: Как проходит визит (тёмный редакционный разворот без карточек) -->
+    <section class="section-block section-dark" id="visit">
+      <div class="container">
+        <div class="visit-top reveal">
+          <div class="visit-intro">
+            <h2>Как проходит визит</h2>
+            <p class="section-subtitle">
+              Спокойный ритм без суеты в коридоре: на одного гостя закладываем время не только на сам массаж,
+              но и на подготовку кабинета и короткий отдых после.
+            </p>
+            <div>
+              <button class="btn btn-dark-outline" type="button" data-open-booking>
+                Подобрать свободное окно
+              </button>
+            </div>
+          </div>
+
+          <img
+            class="visit-interior-img"
+            src="assets/img/interior-cabin.jpg"
+            width="1200"
+            height="750"
+            alt="Интерьер кабинета СПА-салона: тёплые фактурные стены, дубовый стол и льняной текстиль"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+
+        <ol class="visit-steps reveal">
+          <li class="visit-step">
+            <span class="visit-step-num" aria-hidden="true">01</span>
+            <h3 class="visit-step-title">Встреча и травяной чай</h3>
+            <p class="visit-step-text">
+              Приходите за 10 минут до сеанса: без очередей, с чашкой тёплого сбора, чтобы успеть выдохнуть после дороги.
+            </p>
+          </li>
+          <li class="visit-step">
+            <span class="visit-step-num" aria-hidden="true">02</span>
+            <h3 class="visit-step-title">Уточнение зон и силы нажатия</h3>
+            <p class="visit-step-text">
+              Перед началом мастер спрашивает, что беспокоит сегодня, проверяет противопоказания и предлагает выбрать масло — с ароматом или нейтральное.
+            </p>
+          </li>
+          <li class="visit-step">
+            <span class="visit-step-num" aria-hidden="true">03</span>
+            <h3 class="visit-step-title">Сеанс в тёплом кабинете</h3>
+            <p class="visit-step-text">
+              Стол с мягким подогревом, свежее льняное бельё, приглушённый свет и тишина без навязчивых разговоров.
+            </p>
+          </li>
+          <li class="visit-step">
+            <span class="visit-step-num" aria-hidden="true">04</span>
+            <h3 class="visit-step-title">15 минут тишины после</h3>
+            <p class="visit-step-text">
+              Никто не торопит освобождать кабинет — можно спокойно одеться, выпить воды или чая и выйти в город уже в другом состоянии.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Секция 4: Подарочные сертификаты -->
+    <section class="section-block section-surface" id="certificates">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-text">
+            <h2>Подарочные сертификаты на массаж и СПА</h2>
+            <p class="section-subtitle">
+              Соберите сертификат на сумму или конкретную программу: электронный отправим в мессенджер за 5 минут,
+              бумажный упакуем в плотный льняной конверт.
+            </p>
+          </div>
+        </div>
+
+        <div class="cert-grid reveal">
+          <div class="cert-builder">
+            <div class="field-group">
+              <span class="field-label">Формат вручения</span>
+              <div class="segmented-row" role="group" aria-label="Формат сертификата">
+                <button
+                  class="choice-btn is-selected"
+                  type="button"
+                  data-cert-format="electronic"
+                  aria-pressed="true"
+                >
+                  Электронный (за 5 минут)
+                </button>
+                <button
+                  class="choice-btn"
+                  type="button"
+                  data-cert-format="paper"
+                  aria-pressed="false"
+                >
+                  Бумажный в конверте
+                </button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Номинал или готовый СПА-ритуал</span>
+              <div class="cert-options-grid" id="cert-options"></div>
+            </div>
+
+            <div class="cert-inputs-row">
+              <div class="field-group">
+                <label class="field-label" for="cert-recipient">Имя получателя (необязательно)</label>
+                <input
+                  class="text-input"
+                  id="cert-recipient"
+                  type="text"
+                  maxlength="40"
+                  placeholder="Например, Анна"
+                  autocomplete="off"
+                >
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="cert-note">Короткая подпись на открытке</label>
+                <input
+                  class="text-input"
+                  id="cert-note"
+                  type="text"
+                  maxlength="80"
+                  placeholder="Время для отдыха и тишины"
+                  autocomplete="off"
+                >
+              </div>
+            </div>
+
+            <div class="cert-actions">
+              <a
+                class="btn btn-primary"
+                id="cert-tg-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Оформить в Telegram
+              </a>
+              <a
+                class="btn btn-secondary"
+                id="cert-wa-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Оформить в WhatsApp
+              </a>
+              <button class="btn btn-ghost" type="button" id="cert-copy-btn">
+                Скопировать текст заказа
+              </button>
+            </div>
+
+            <p class="inline-status" id="cert-status" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="cert-preview-wrap">
+            <article class="cert-card-paper" aria-label="Предпросмотр подарочного сертификата">
+              <div class="cert-paper-head">
+                <span class="cert-paper-brand">Тепло</span>
+                <span class="cert-paper-format" id="cert-preview-format">Электронный сертификат</span>
+              </div>
+
+              <div class="cert-paper-body">
+                <span class="cert-paper-kicker">Подарочный сертификат</span>
+                <div class="cert-paper-value" id="cert-preview-value">3 000 ₽</div>
+                <p class="cert-paper-recipient" id="cert-preview-recipient">На любой сеанс массажа или часть курса</p>
+                <p class="cert-paper-note" id="cert-preview-note">«Время для отдыха и тишины»</p>
+              </div>
+
+              <div class="cert-paper-foot">
+                <span>Срок действия — 6 месяцев</span>
+                <span>Ставрополь, демо</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Секция 5: Запись онлайн и через мессенджеры -->
+    <section class="section-block" id="booking">
+      <div class="container booking-layout">
+        <div class="booking-channels reveal">
+          <h2>Запись на сеанс</h2>
+          <p class="section-subtitle">
+            Выберите удобный способ: соберите заявку справа и отправьте готовое сообщение в мессенджер,
+            или перейдите в онлайн-расписание. В демонстрационной версии форма не имитирует отправку на сервер —
+            она сразу формирует реальное сообщение или открывает предпросмотр виджета.
+          </p>
+
+          <ul class="channel-list">
+            <li class="channel-row">
+              <div class="channel-info">
+                <span class="channel-title">Онлайн-запись YCLIENTS</span>
+                <span class="channel-desc">Самостоятельный выбор мастера и времени 24/7 (демо-интеграция)</span>
+              </div>
+              <button class="btn btn-secondary btn-compact" type="button" data-open-widget="YCLIENTS">
+                Открыть YCLIENTS
+              </button>
+            </li>
+            <li class="channel-row">
+              <div class="channel-info">
+                <span class="channel-title">Онлайн-запись DIKIDI</span>
+                <span class="channel-desc">Запись через сервис DIKIDI с напоминанием (демо-интеграция)</span>
+              </div>
+              <button class="btn btn-secondary btn-compact" type="button" data-open-widget="DIKIDI">
+                Открыть DIKIDI
+              </button>
+            </li>
+            <li class="channel-row">
+              <div class="channel-info">
+                <span class="channel-title">Telegram, WhatsApp или VK</span>
+                <span class="channel-desc">Ответим, поможем выбрать процедуру и подтвердим время</span>
+              </div>
+              <div class="procedure-card-actions">
+                <a class="procedure-link" href="https://t.me/teplo_spa_stavropol_demo" target="_blank" rel="noopener noreferrer">Telegram</a>
+                <a class="procedure-link" href="https://wa.me/79620000000" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a class="procedure-link" href="https://vk.com/" target="_blank" rel="noopener noreferrer">VK</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="booking-panel reveal" id="inline-booking-mount"></div>
+      </div>
+    </section>
+
+    <!-- Секция 6: Контакты и маршрут в Ставрополе -->
+    <section class="section-block section-surface" id="contacts">
+      <div class="container contacts-grid">
+        <div class="reveal">
+          <h2>Как добраться в Ставрополе</h2>
+          <p class="section-subtitle">
+            Контактные данные приведены как демонстрационные. При запуске на вашем домене здесь появятся
+            реальный адрес, схема входа и виджет вашего филиала.
+          </p>
+
+          <dl class="contacts-list">
+            <div class="contact-row">
+              <dt class="contact-label">Адрес (демо)</dt>
+              <dd class="contact-val">
+                г. Ставрополь, ул. Мира, 280
+                <span class="contact-sub">Вход со стороны ул. Ломоносова, бесплатная парковка во дворе</span>
+              </dd>
+            </div>
+            <div class="contact-row">
+              <dt class="contact-label">Режим работы</dt>
+              <dd class="contact-val">
+                Ежедневно с 10:00 до 21:00
+                <span class="contact-sub">По предварительной записи</span>
+              </dd>
+            </div>
+            <div class="contact-row">
+              <dt class="contact-label">Телефон (демо)</dt>
+              <dd class="contact-val">
+                <a href="tel:+78652000000">+7 (8652) 00-00-00</a>
+              </dd>
+            </div>
+          </dl>
+
+          <div class="contacts-actions">
+            <a
+              class="btn btn-primary"
+              href="https://yandex.ru/maps/36/stavropol/?mode=routes&rtext=~45.044521%2C41.969083"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Построить маршрут в Яндекс Картах
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://2gis.ru/stavropol/geo/41.969083,45.044521"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Открыть в 2ГИС
+            </a>
+          </div>
+        </div>
+
+        <div class="map-frame-box reveal">
+          <div class="map-visual" id="map-visual">
+            <svg class="map-svg" viewBox="0 0 640 360" fill="none" role="img" aria-label="Схема проезда в центре Ставрополя: пересечение ул. Мира и ул. Ломоносова">
+              <rect width="640" height="360" fill="#ECE3D7"/>
+              <path d="M0 112L640 94" stroke="#F8F4EE" stroke-width="18"/>
+              <path d="M0 246L640 228" stroke="#F8F4EE" stroke-width="14"/>
+              <path d="M188 0L212 360" stroke="#F8F4EE" stroke-width="14"/>
+              <path d="M416 0L438 360" stroke="#F8F4EE" stroke-width="18"/>
+              <rect x="228" y="126" width="166" height="86" rx="3" fill="#DFD4C6"/>
+              <rect x="46" y="128" width="122" height="92" rx="3" fill="#E3D9CC"/>
+              <rect x="456" y="116" width="144" height="96" rx="3" fill="#E3D9CC"/>
+              <rect x="234" y="24" width="152" height="62" rx="3" fill="#E3D9CC"/>
+              <rect x="242" y="254" width="156" height="76" rx="3" fill="#E3D9CC"/>
+              <text x="64" y="106" fill="#6A5E56" font-family="Golos Text, sans-serif" font-size="13">ул. Мира</text>
+              <text x="486" y="92" fill="#6A5E56" font-family="Golos Text, sans-serif" font-size="13">ул. Мира</text>
+              <text x="434" y="294" fill="#6A5E56" font-family="Golos Text, sans-serif" font-size="13" transform="rotate(-90 434 294)">ул. Ломоносова</text>
+              <text x="64" y="242" fill="#6A5E56" font-family="Golos Text, sans-serif" font-size="12">ул. Ленина</text>
+              <circle cx="386" cy="116" r="22" fill="#8E4A33" fill-opacity="0.16"/>
+              <circle cx="386" cy="116" r="8" fill="#8E4A33"/>
+              <rect x="272" y="136" width="148" height="44" rx="4" fill="#231D1A"/>
+              <text x="286" y="156" fill="#F4EDE4" font-family="Golos Text, sans-serif" font-size="13" font-weight="500">Тепло, СПА (демо)</text>
+              <text x="286" y="172" fill="#C2B5AA" font-family="Golos Text, sans-serif" font-size="11">ул. Мира, 280</text>
+            </svg>
+            <button class="btn btn-compact map-load-btn" type="button" id="load-yandex-map">
+              Загрузить интерактивную карту
+            </button>
+          </div>
+          <div class="map-caption">
+            <span>Ставрополь, центр (демонстрационная точка)</span>
+            <span>Ориентир: ул. Мира / ул. Ломоносова</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand-lockup" href="#top">
+          <span class="brand-name">Тепло</span>
+        </a>
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+          <a href="#procedures">Процедуры</a>
+          <a href="#visit">Как проходит сеанс</a>
+          <a href="#certificates">Сертификаты</a>
+          <a href="#booking">Запись</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          Демонстрационный сайт для СПА- и массажного салона в Ставрополе. Цены, свободные окна, адрес и контакты
+          показаны для примера и заменяются реальными данными бизнеса с подключением YCLIENTS или DIKIDI.
+        </p>
+        <p>© 2026 Тепло (демо)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Затемнение для модальных окон и выдвижной панели -->
+  <div class="overlay-backdrop" id="overlay-backdrop" aria-hidden="true"></div>
+
+  <!-- Модальное окно подробностей процедуры -->
+  <div
+    class="modal-dialog"
+    id="procedure-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="procedure-modal-title"
+    aria-hidden="true"
+  >
+    <div class="dialog-head">
+      <h3 id="procedure-modal-title">Процедура</h3>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть окно">×</button>
+    </div>
+    <div class="dialog-body" id="procedure-modal-body"></div>
+  </div>
+
+  <!-- Выдвижная панель быстрой записи -->
+  <aside
+    class="drawer-dialog"
+    id="booking-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="booking-drawer-title"
+    aria-hidden="true"
+  >
+    <div class="dialog-head">
+      <h3 id="booking-drawer-title">Запись на сеанс</h3>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть панель записи">×</button>
+    </div>
+    <div class="dialog-body" id="booking-drawer-mount"></div>
+  </aside>
+
+  <!-- Модальное окно предпросмотра подключения YCLIENTS / DIKIDI -->
+  <div
+    class="modal-dialog"
+    id="widget-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="widget-modal-title"
+    aria-hidden="true"
+  >
+    <div class="dialog-head">
+      <h3 id="widget-modal-title">Онлайн-запись</h3>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть окно">×</button>
+    </div>
+    <div class="dialog-body" id="widget-modal-body"></div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
