@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Точка комфорта — телесные практики и массаж в Ставрополе (демо)</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231A473E'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23F3F8F6'%3E%D0%A2%D0%9A%3C/text%3E%3C/svg%3E"
+  >
+  <meta
+    name="description"
+    content="Студия телесных практик и оздоровительного массажа «Точка комфорта» Татьяны Кононенко в Ставрополе (ул. Бруснева, 2В). Разовые сеансы от 2 000 ₽ и курсы 10 сессий со скидкой 10%."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=Onest:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к содержанию</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="#top" aria-label="Точка комфорта — Ставрополь, ул. Бруснева, 2В">
+        <span class="brand-name">Точка комфорта</span>
+        <span class="brand-sub">Ставрополь, ул. Бруснева, 2В</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#programs">Программы</a>
+        <a href="#visit">Как проходит приём</a>
+        <a href="#bonuses">Курсы и бонусы</a>
+        <a href="#contacts">Как найти</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone num" href="tel:+79283502075">+7 (928) 350-20-75</a>
+        <button class="btn btn-secondary btn-compact" type="button" data-open-booking>
+          Записаться
+        </button>
+        <button
+          class="menu-toggle"
+          type="button"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav-panel"
+          aria-label="Открыть меню"
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav-panel" id="mobile-nav-panel" aria-hidden="true">
+    <nav class="mobile-nav-links" aria-label="Мобильное меню">
+      <a href="#programs" data-close-menu>Программы и цены</a>
+      <a href="#visit" data-close-menu>Как проходит приём</a>
+      <a href="#bonuses" data-close-menu>Курсы и бонусы</a>
+      <a href="#faq" data-close-menu>Частые вопросы</a>
+      <a href="#contacts" data-close-menu>Как найти</a>
+    </nav>
+    <div class="mobile-nav-footer">
+      <button class="btn btn-primary btn-full" type="button" data-open-booking data-close-menu>
+        Выбрать программу и время
+      </button>
+      <a class="btn btn-secondary btn-full num" href="tel:+79283502075">
+        Позвонить +7 (928) 350-20-75
+      </a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Блок 1: Первый экран -->
+    <section class="hero-section" id="top">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1>Телесные практики и массаж в Ставрополе — вернуть подвижность и лёгкость</h1>
+          <p class="hero-lead">
+            Студия Татьяны Кононенко. Начинаем с тестового поиска зоны дискомфорта, подбираем технику и работаем на результат —
+            разовые сеансы от 2 000 ₽ и курсы из 10 встреч со скидкой 10%.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" data-open-booking>
+              Выбрать программу и время
+            </button>
+            <a class="btn btn-ghost" href="#programs">
+              Подобрать программу по зоне боли
+            </a>
+          </div>
+
+          <dl class="hero-facts">
+            <div class="hero-fact">
+              <dt>Яндекс Карты</dt>
+              <dd class="num">Рейтинг 4,5 (7 отзывов)</dd>
+            </div>
+            <div class="hero-fact">
+              <dt>Выгода на курс</dt>
+              <dd>10 сессий со скидкой 10%</dd>
+            </div>
+            <div class="hero-fact">
+              <dt>Кабинет</dt>
+              <dd>ул. Бруснева, 2В, эт. 3, каб. 312</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-media-col">
+          <div class="hero-media">
+            <img
+              class="hero-photo-main"
+              src="assets/img/hero-practice.jpg"
+              width="896"
+              height="1120"
+              alt="Оздоровительный массаж шеи и спины в спокойном кабинете"
+              fetchpriority="high"
+              decoding="async"
+            >
+            <img
+              class="hero-photo-inset"
+              src="assets/img/hero-stones.jpg"
+              width="560"
+              height="560"
+              alt="Камни для стоун-массажа и светлое полотенце"
+              loading="eager"
+              decoding="async"
+            >
+          </div>
+          <p class="photo-demo-note">
+            Иллюстративные фото для черновика — на боевом сайте встанут ваши живые фотографии кабинета.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 2: Подход и доверие (без карточек) -->
+    <section class="trust-section" aria-label="Подход студии">
+      <div class="container">
+        <div class="trust-grid reveal">
+          <div class="trust-item">
+            <h3>Тестовый поиск дискомфорта</h3>
+            <p>
+              Не работаем по шаблону: перед началом мастер определяет источник зажима в шее, спине, руках или ногах
+              и согласует комфортную глубину нажатия.
+            </p>
+          </div>
+          <div class="trust-item">
+            <h3>Прикладные телесные техники</h3>
+            <p>
+              Векторный общеоздоровительный массаж, старославянская правка живота «ЖиваТок»,
+              скульптурирование лица и тела, стоун-массаж камнями.
+            </p>
+          </div>
+          <div class="trust-item">
+            <h3>Оценка 4,5 на Яндекс Картах</h3>
+            <p>
+              Гости отмечают ощутимую лёгкость после приёма, внимательную проработку проблемных зон
+              и понятные объяснения, почему возникает напряжение.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 3: Программы и цены с переключателем 1 сеанс / Курс 10 сессий -->
+    <section class="section-block" id="programs">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-text">
+            <h2>Программы и цены</h2>
+            <p class="section-subtitle">
+              Выберите зону, которая беспокоит сейчас, и переключите режим, чтобы сравнить разовый визит и курс из 10 сессий.
+            </p>
+          </div>
+          <p class="section-subtitle" id="programs-count" aria-live="polite"></p>
+        </div>
+
+        <div class="pricing-toolbar">
+          <div class="price-mode-switch" role="group" aria-label="Переключатель стоимости: разовый сеанс или курс">
+            <button class="price-mode-btn is-active" type="button" data-price-mode="single" aria-pressed="true">
+              Разовый сеанс
+            </button>
+            <button class="price-mode-btn" type="button" data-price-mode="course" aria-pressed="false">
+              Курс 10 сессий (−10%)
+            </button>
+          </div>
+        </div>
+
+        <div class="zone-nav" role="tablist" aria-label="Подбор по зоне дискомфорта" id="zone-tabs"></div>
+
+        <div class="programs-list" id="programs-list"></div>
+
+        <p class="contraindication-note">
+          Есть противопоказания. Перед первым визитом уточняем самочувствие; при наличии хронических заболеваний
+          посоветуйтесь с врачом.
+        </p>
+      </div>
+    </section>
+
+    <!-- Блок 4: Как проходит первый визит (тёмно-хвойный разворот #1A473E) -->
+    <section class="section-block section-forest" id="visit">
+      <div class="container">
+        <div class="visit-top reveal">
+          <div class="visit-intro">
+            <h2>Как проходит первый приём</h2>
+            <p class="section-subtitle">
+              Спокойный светлый кабинет на 3 этаже без поточной суеты. Приём идёт по предварительной записи,
+              чтобы у мастера было время разобраться с вашим запросом.
+            </p>
+            <div>
+              <button class="btn btn-on-forest" type="button" data-open-booking>
+                Записаться на первый сеанс
+              </button>
+            </div>
+          </div>
+
+          <div class="visit-photo-wrap">
+            <img
+              class="visit-interior-img"
+              src="assets/img/cabin-interior.jpg"
+              width="1280"
+              height="714"
+              alt="Интерьер спокойного массажного кабинета со светлым текстилем"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="visit-photo-note">
+              Место под реальную фотографию вашего кабинета 312 после согласования.
+            </span>
+          </div>
+        </div>
+
+        <ol class="visit-steps reveal">
+          <li class="visit-step">
+            <span class="visit-step-num" aria-hidden="true">01</span>
+            <h3 class="visit-step-title">Опрос и тестовый поиск дискомфорта</h3>
+            <p class="visit-step-text">
+              Обсуждаем, где тянет или болит, проверяем подвижность и находим ключевую зону напряжения до начала работы.
+            </p>
+          </li>
+          <li class="visit-step">
+            <span class="visit-step-num" aria-hidden="true">02</span>
+            <h3 class="visit-step-title">Выбор техники и глубины</h3>
+            <p class="visit-step-text">
+              Подбираем подходящую программу — от мягкого расслабления и скульптурирования лица до глубокой векторной проработки или «ЖиваТок».
+            </p>
+          </li>
+          <li class="visit-step">
+            <span class="visit-step-num" aria-hidden="true">03</span>
+            <h3 class="visit-step-title">Основной сеанс 60–120 минут</h3>
+            <p class="visit-step-text">
+              Последовательная работа без спешки в тихом кабинете: разогреваем ткани, снимаем мышечные блоки и восстанавливаем кровообращение.
+            </p>
+          </li>
+          <li class="visit-step">
+            <span class="visit-step-num" aria-hidden="true">04</span>
+            <h3 class="visit-step-title">Рекомендации после визита</h3>
+            <p class="visit-step-text">
+              Татьяна объясняет причины мышечного напряжения простыми словами и подсказывает, нужен ли курс или достаточно поддерживающих визитов.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Блок 5: Бонусная карта (−5% и −10%) и Подарочные сертификаты -->
+    <section class="section-block section-surface" id="bonuses">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-head-text">
+            <h2>Бонусная карта и подарочные сертификаты</h2>
+            <p class="section-subtitle">
+              В студии действуют два способа сэкономить: курс из 10 сессий сразу со скидкой 10%
+              или накопительная бонусная карта для разовых посещений.
+            </p>
+          </div>
+        </div>
+
+        <div class="bonuses-grid reveal">
+          <div class="bonus-card-col">
+            <div class="loyalty-card" aria-label="Интерактивный пример бонусной карты Татьяны Кононенко">
+              <svg class="loyalty-leaf-bg" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+                <path d="M150 20C100 22 54 62 42 128C76 138 134 114 156 54C160 42 158 28 150 20Z" stroke="#F3F8F6" stroke-width="2"/>
+                <path d="M44 128L138 36M82 90L116 98M98 72L134 74M68 106L94 118" stroke="#F3F8F6" stroke-width="1.6"/>
+              </svg>
+              <div class="loyalty-head">
+                <div>
+                  <div class="loyalty-title">Бонусная карта</div>
+                  <div class="loyalty-sub">Кононенко Татьяна · массаж</div>
+                </div>
+                <span class="loyalty-sub">Нажмите на визиты</span>
+              </div>
+
+              <div class="stamps-row" id="loyalty-stamps" role="group" aria-label="Отметки посещений на бонусной карте"></div>
+
+              <div class="loyalty-status" id="loyalty-status" aria-live="polite"></div>
+            </div>
+
+            <p class="section-subtitle">
+              Фирменную карту выдаём в кабинете после первого приёма. Нажимайте на кружочки выше, чтобы посмотреть,
+              как открываются скидки −5% и −10%.
+            </p>
+          </div>
+
+          <div class="cert-box">
+            <h3>Подарочный сертификат в зелёном конверте</h3>
+            <p class="section-subtitle">
+              Выберите программу или номинал — подготовим бумажный сертификат в фирменном конверте
+              или отправим электронную версию.
+            </p>
+
+            <div class="cert-presets" id="cert-presets"></div>
+
+            <div class="field-group">
+              <label class="field-label" for="cert-recipient">Имя получателя (необязательно)</label>
+              <input
+                class="text-input"
+                id="cert-recipient"
+                type="text"
+                maxlength="40"
+                placeholder="Например, для мамы или коллеги"
+                autocomplete="off"
+              >
+            </div>
+
+            <div class="cert-mini-envelope" id="cert-preview"></div>
+
+            <div class="booking-submit-row">
+              <a class="btn btn-primary" id="cert-wa-link" href="#" target="_blank" rel="noopener noreferrer">
+                Заказать в WhatsApp
+              </a>
+              <button class="btn btn-secondary" type="button" id="cert-copy-btn">
+                Скопировать для Telegram
+              </button>
+            </div>
+            <p class="inline-status" id="cert-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 6: Отзывы клиентов (реальные на Яндекс Картах, без выдуманных цитат) -->
+    <section class="section-block" id="reviews">
+      <div class="container">
+        <div class="reviews-band reveal">
+          <div class="rating-display">
+            <span class="rating-big num">4,5</span>
+            <div class="rating-meta">
+              <strong>Яндекс Карты</strong>
+              <span>7 реальных отзывов</span>
+            </div>
+          </div>
+
+          <div class="reviews-copy">
+            <h2>Что гости отмечают после визитов</h2>
+            <p class="section-subtitle">
+              Мы не публикуем выдуманные отзывы на сайте. В открытой карточке «Точки комфорта» на Яндекс Картах
+              клиенты чаще всего отмечают ощутимую лёгкость и расслабление после сеансов, внимательную работу
+              Татьяны с проблемными зонами и понятные объяснения, откуда берётся мышечная боль.
+            </p>
+            <div>
+              <a
+                class="btn btn-secondary"
+                href="https://yandex.ru/maps/org/tochka_komforta/176995550915/reviews/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Читать отзывы на Яндекс Картах
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 7: 5 частых вопросов перед записью -->
+    <section class="section-block" id="faq">
+      <div class="container faq-layout">
+        <div class="reveal">
+          <h2>Частые вопросы перед первым визитом</h2>
+          <p class="section-subtitle" style="margin-top: 12px;">
+            Собрали то, о чём чаще всего спрашивают перед записью на программы спины, шеи и телесные практики.
+          </p>
+        </div>
+
+        <div class="faq-list reveal" id="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- Блок 8: Запись на сеанс (с 152-ФЗ) -->
+    <section class="section-block section-surface" id="booking">
+      <div class="container booking-layout">
+        <div class="booking-aside reveal">
+          <h2>Запись на сеанс без сбоев</h2>
+          <p class="section-subtitle">
+            Выберите программу, разовый визит или курс из 10 сессий — заявка сразу соберётся в понятное сообщение
+            для WhatsApp или Telegram. Если удобнее записаться голосом, звоните напрямую мастеру.
+          </p>
+          <div class="booking-submit-row">
+            <a class="btn btn-secondary num" href="tel:+79283502075">Позвонить +7 (928) 350-20-75</a>
+            <button class="btn btn-ghost" type="button" data-open-dikidi>
+              Как подключим DIKIDI поверх сайта
+            </button>
+          </div>
+        </div>
+
+        <div class="booking-panel reveal" id="inline-booking-mount"></div>
+      </div>
+    </section>
+
+    <!-- Как найти на ул. Бруснева, 2В -->
+    <section class="section-block" id="contacts">
+      <div class="container contacts-grid">
+        <div class="reveal">
+          <h2>Как найти кабинет в Ставрополе</h2>
+          <p class="section-subtitle">
+            Промышленный район, микрорайон № 19 — ориентир на современное здание с супермаркетом «Пятёрочка» на 1 этаже.
+          </p>
+
+          <dl class="contacts-list">
+            <div class="contact-row">
+              <dt class="contact-label">Адрес</dt>
+              <dd class="contact-val">
+                г. Ставрополь, ул. Бруснева, 2В
+                <span class="contact-sub">Этаж 3, кабинет 312 (вход в деловую часть здания над «Пятёрочкой»)</span>
+              </dd>
+            </div>
+            <div class="contact-row">
+              <dt class="contact-label">Приём</dt>
+              <dd class="contact-val">
+                По предварительной записи
+                <span class="contact-sub">Мастер: Татьяна Кононенко</span>
+              </dd>
+            </div>
+            <div class="contact-row">
+              <dt class="contact-label">Телефон</dt>
+              <dd class="contact-val num">
+                <a href="tel:+79283502075">+7 (928) 350-20-75</a>
+              </dd>
+            </div>
+          </dl>
+
+          <div class="booking-submit-row">
+            <a
+              class="btn btn-primary"
+              href="https://yandex.ru/maps/36/stavropol/?mode=routes&rtext=~45.064290%2C41.925923"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Маршрут в Яндекс Картах
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://2gis.ru/stavropol/geo/41.925923,45.064290"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Открыть в 2ГИС
+            </a>
+          </div>
+        </div>
+
+        <div class="map-frame-box reveal">
+          <div class="map-visual" id="map-visual">
+            <svg class="map-svg" viewBox="0 0 640 350" fill="none" role="img" aria-label="Схема расположения: Ставрополь, ул. Бруснева, 2В">
+              <rect width="640" height="350" fill="#E4EDE9"/>
+              <path d="M0 98L640 124" stroke="#F8FBFA" stroke-width="18"/>
+              <path d="M0 248L640 272" stroke="#F8FBFA" stroke-width="14"/>
+              <path d="M174 0L152 350" stroke="#F8FBFA" stroke-width="16"/>
+              <path d="M446 0L424 350" stroke="#F8FBFA" stroke-width="14"/>
+              <rect x="206" y="132" width="196" height="94" rx="4" fill="#D5E3DD"/>
+              <rect x="34" y="120" width="106" height="100" rx="4" fill="#DCE8E3"/>
+              <rect x="466" y="140" width="140" height="96" rx="4" fill="#DCE8E3"/>
+              <rect x="210" y="24" width="184" height="62" rx="4" fill="#DCE8E3"/>
+              <text x="58" y="92" fill="#495B56" font-family="Onest, sans-serif" font-size="13">ул. Бруснева</text>
+              <text x="468" y="114" fill="#495B56" font-family="Onest, sans-serif" font-size="13">ул. Бруснева</text>
+              <text x="164" y="308" fill="#495B56" font-family="Onest, sans-serif" font-size="12" transform="rotate(-86 164 308)">пр. Кулакова</text>
+              <circle cx="318" cy="148" r="24" fill="#1A473E" fill-opacity="0.16"/>
+              <circle cx="318" cy="148" r="8" fill="#1A473E"/>
+              <rect x="212" y="166" width="212" height="50" rx="4" fill="#172421"/>
+              <text x="226" y="187" fill="#F3F8F6" font-family="Onest, sans-serif" font-size="13" font-weight="500">Точка комфорта (каб. 312)</text>
+              <text x="226" y="204" fill="#C2D6CF" font-family="Onest, sans-serif" font-size="11">ул. Бруснева, 2В · ориентир «Пятёрочка»</text>
+            </svg>
+            <button class="btn btn-compact map-load-btn" type="button" id="load-yandex-map">
+              Загрузить интерактивную карту
+            </button>
+          </div>
+          <div class="map-caption">
+            <span>Ставрополь, ул. Бруснева, 2В, эт. 3, каб. 312</span>
+            <span>Ориентир: «Пятёрочка» на 1 этаже</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a class="brand-lockup" href="#top">
+          <span class="brand-name">Точка комфорта</span>
+        </a>
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+          <a href="#programs">Программы</a>
+          <a href="#visit">Как проходит приём</a>
+          <a href="#bonuses">Курсы и бонусы</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#faq">Вопросы</a>
+          <a href="#contacts">Как найти</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          ИП Кононенко Татьяна Михайловна · Ставрополь, ул. Бруснева, 2В, эт. 3, каб. 312.
+          Есть противопоказания, проконсультируйтесь со специалистом.
+        </p>
+        <p class="demo-signature">Демо-версия. Подготовил DeVinchi</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Затемнение -->
+  <div class="overlay-backdrop" id="overlay-backdrop" aria-hidden="true"></div>
+
+  <!-- Модальное окно подробностей программы -->
+  <div
+    class="modal-dialog"
+    id="program-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="program-modal-title"
+    aria-hidden="true"
+  >
+    <div class="dialog-head">
+      <h3 id="program-modal-title">Программа</h3>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть окно">×</button>
+    </div>
+    <div class="dialog-body" id="program-modal-body"></div>
+  </div>
+
+  <!-- Выдвижная панель записи -->
+  <aside
+    class="drawer-dialog"
+    id="booking-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="booking-drawer-title"
+    aria-hidden="true"
+  >
+    <div class="dialog-head">
+      <h3 id="booking-drawer-title">Запись в «Точку комфорта»</h3>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть панель записи">×</button>
+    </div>
+    <div class="dialog-body" id="booking-drawer-mount"></div>
+  </aside>
+
+  <!-- Модальное окно интеграции DIKIDI -->
+  <div
+    class="modal-dialog"
+    id="dikidi-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="dikidi-modal-title"
+    aria-hidden="true"
+  >
+    <div class="dialog-head">
+      <h3 id="dikidi-modal-title">Онлайн-запись через DIKIDI</h3>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Закрыть окно">×</button>
+    </div>
+    <div class="dialog-body" id="dikidi-modal-body"></div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
