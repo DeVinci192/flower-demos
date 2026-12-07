@@ -76,9 +76,18 @@
 
   function initHeaderScroll() {
     const header = document.querySelector('.site-header');
-    if (!header) return;
+    const thumbBar = document.getElementById('mobile-thumb-bar');
+    const bookingEl = document.getElementById('booking');
+    if (!header && !thumbBar) return;
+
     const onScroll = () => {
-      header.classList.toggle('is-scrolled', window.scrollY > 12);
+      const y = window.scrollY;
+      if (header) header.classList.toggle('is-scrolled', y > 12);
+      if (thumbBar) {
+        const bookingRect = bookingEl ? bookingEl.getBoundingClientRect() : null;
+        const nearBooking = bookingRect ? bookingRect.top < window.innerHeight * 0.7 : false;
+        thumbBar.classList.toggle('is-visible', y > 420 && !nearBooking);
+      }
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -115,32 +124,59 @@
     const tabs = Array.from(document.querySelectorAll('.filter-tab'));
     const rows = Array.from(document.querySelectorAll('.price-row'));
     const counter = document.getElementById('price-counter');
+    const moreWrap = document.getElementById('price-more-wrap');
+    const toggleBtn = document.getElementById('price-toggle-btn');
     const serviceSelect = document.getElementById('patient-service');
     const bookingSection = document.getElementById('booking');
     if (!tabs.length || !rows.length) return;
 
-    const applyFilter = (category) => {
+    let activeCategory = 'all';
+    let isExpandedAll = false;
+
+    const renderRows = () => {
       let visibleCount = 0;
+      let matchingCount = 0;
       rows.forEach((row) => {
-        const isMatch = category === 'all' || row.dataset.category === category;
-        row.hidden = !isMatch;
-        if (isMatch) visibleCount += 1;
+        const matchesCat = activeCategory === 'all' || row.dataset.category === activeCategory;
+        if (matchesCat) matchingCount += 1;
+        const showRow = matchesCat && (activeCategory !== 'all' || isExpandedAll || row.dataset.core === 'true');
+        row.hidden = !showRow;
+        if (showRow) visibleCount += 1;
       });
+
       if (counter) {
-        counter.textContent = `Показано ${visibleCount} ${pluralizeServices(visibleCount)}`;
+        counter.textContent =
+          activeCategory === 'all' && !isExpandedAll
+            ? `Основные ${visibleCount} из ${matchingCount} услуг`
+            : `Показано ${visibleCount} ${pluralizeServices(visibleCount)}`;
+      }
+      if (moreWrap && toggleBtn) {
+        moreWrap.hidden = activeCategory !== 'all';
+        toggleBtn.setAttribute('aria-expanded', String(isExpandedAll));
+        toggleBtn.textContent = isExpandedAll ? 'Свернуть до основных (6)' : `Показать все ${matchingCount} услуг`;
       }
     };
 
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
+        activeCategory = tab.dataset.category || 'all';
         tabs.forEach((btn) => {
           const active = btn === tab;
           btn.classList.toggle('is-active', active);
           btn.setAttribute('aria-selected', String(active));
         });
-        applyFilter(tab.dataset.category || 'all');
+        renderRows();
       });
     });
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        isExpandedAll = !isExpandedAll;
+        renderRows();
+      });
+    }
+
+    renderRows();
 
     rows.forEach((row) => {
       const btn = row.querySelector('.price-select');
