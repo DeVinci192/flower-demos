@@ -8,10 +8,18 @@
       name="description"
       content="BLOOMLOVE — свежие букеты с доставкой за 60 минут. Витрина обновляется флористом через Telegram за 15 секунд."
     />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://devinci192.github.io/flower-demos/bloomlove/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ru_RU" />
+    <meta property="og:url" content="https://devinci192.github.io/flower-demos/bloomlove/" />
     <meta property="og:title" content="BLOOMLOVE — Галерея цветов" />
+    <meta
+      property="og:description"
+      content="Свежие букеты сегодняшней поставки с доставкой за 60 минут. Витрина обновляется через Telegram за 15 секунд."
+    />
     <meta property="og:image" content="https://devinci192.github.io/flower-demos/bloomlove/images/hero-roses.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="preload" as="image" href="./images/hero-roses.jpg" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,6 +29,16 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Florist",
+        "name": "BLOOMLOVE",
+        "description": "Свежие букеты сегодняшней поставки с доставкой за 60 минут и фото перед отправкой.",
+        "image": "https://devinci192.github.io/flower-demos/bloomlove/images/hero-roses.jpg",
+        "priceRange": "2500-15000 RUB"
+      }
+    </script>
   </head>
   <body>
     <!-- Minimal Top Header matching BLOOMLOVE 1:1 -->
@@ -78,7 +96,7 @@
               fetchpriority="high"
             />
             <div class="hero-frosted-note">
-              Свежие букеты сегодняшней поставки — на день рождения, свидание или просто без повода.
+              Свежие букеты сегодняшней поставки на день рождения, свидание или просто без повода.
               Пришлём фото до выезда курьера.
             </div>
           </div>
@@ -130,7 +148,7 @@
               <span class="cat-label">Лилии</span>
             </button>
 
-            <button type="button" class="cat-tile cat-offset-4" data-filter="all">
+            <button type="button" class="cat-tile cat-offset-4 is-active" data-filter="all">
               <div class="cat-frame cat-port">
                 <img src="./images/cat-crimson.jpg" alt="Все цветы" loading="lazy" decoding="async" />
               </div>
@@ -186,6 +204,11 @@
                   <strong class="b-budget" id="budget-val">4 500 ₽</strong>
                 </div>
                 <input id="budget-range" type="range" min="2500" max="15000" step="500" value="4500" class="b-slider" />
+                <div class="b-scale">
+                  <span>2 500 ₽</span>
+                  <span>7 500 ₽</span>
+                  <span>15 000 ₽</span>
+                </div>
               </div>
             </div>
 
@@ -275,6 +298,7 @@
             <span>Оформить заказ</span>
             <span aria-hidden="true">→</span>
           </button>
+          <div id="m-feedback" class="b-feedback" role="status" aria-live="polite"></div>
         </form>
       </div>
     </div>

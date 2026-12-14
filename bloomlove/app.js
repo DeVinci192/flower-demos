@@ -269,7 +269,13 @@ document.getElementById('modal-form').addEventListener('submit', (e) => {
   if (!modalBouquet) return;
   const name = document.getElementById('m-name').value.trim();
   const phone = document.getElementById('m-phone').value.trim();
-  if (!name || !phone || !document.getElementById('m-consent').checked) return;
+  const consent = document.getElementById('m-consent').checked;
+  const feedback = document.getElementById('m-feedback');
+  if (!name || !phone || !consent) {
+    feedback.textContent = 'Укажите имя, контакт и подтвердите согласие 152-ФЗ.';
+    return;
+  }
+  feedback.textContent = '';
 
   const id = `BL-${Math.floor(200 + Math.random() * 700)}`;
   state.orders.unshift({
