@@ -7,28 +7,28 @@ const state = {
   bouquets: [
     {
       id: 'bl-1',
-      title: 'Открытка любви',
+      title: 'Кремовые розы',
       price: 4400,
       cat: 'peony',
       image: './images/bouquet-1.jpg',
     },
     {
       id: 'bl-2',
-      title: 'Нежное облако',
+      title: 'Нежный пион',
       price: 3900,
       cat: 'calla',
       image: './images/bouquet-2.jpg',
     },
     {
       id: 'bl-3',
-      title: 'Идеальный момент',
+      title: 'Персиковый микс',
       price: 4200,
       cat: 'lily',
       image: './images/bouquet-3.jpg',
     },
     {
       id: 'bl-4',
-      title: 'Вдохновение любовью',
+      title: 'Голубая гортензия',
       price: 4800,
       cat: 'peony',
       image: './images/bouquet-4.jpg',
@@ -38,7 +38,7 @@ const state = {
     {
       id: 'BL-108',
       source: 'Галерея',
-      title: 'Открытка любви',
+      title: 'Кремовые розы',
       amount: 4400,
       client: 'Кристина · +7 (918) 442-10-18',
       status: 'Новый',
