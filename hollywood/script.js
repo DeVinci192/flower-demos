@@ -178,6 +178,18 @@
 
     renderRows();
 
+    document.querySelectorAll('[data-jump-category]').forEach((pillar) => {
+      pillar.addEventListener('click', () => {
+        const targetCat = pillar.dataset.jumpCategory || 'all';
+        const matchingTab = tabs.find((t) => t.dataset.category === targetCat);
+        if (matchingTab) matchingTab.click();
+        const pricesSection = document.getElementById('prices');
+        if (pricesSection) {
+          pricesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
     rows.forEach((row) => {
       const btn = row.querySelector('.price-select');
       if (!btn) return;
@@ -187,7 +199,7 @@
           const isCurrent = item === row;
           item.classList.toggle('is-selected', isCurrent);
           const itemBtn = item.querySelector('.price-select');
-          if (itemBtn) itemBtn.textContent = isCurrent ? 'Выбрано' : 'Выбрать для записи';
+          if (itemBtn) itemBtn.textContent = isCurrent ? 'Выбрано' : 'Выбрать';
         });
         if (serviceSelect && selectedService) {
           serviceSelect.value = selectedService;
