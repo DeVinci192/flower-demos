@@ -8,29 +8,37 @@ const state = {
     {
       id: 'bl-1',
       title: 'Кремовые розы',
+      composition: '15 кремовых роз · 45 см',
+      status: 'Готов сейчас',
       price: 4400,
-      cat: 'peony',
+      cat: 'rose',
       image: './images/bouquet-1.jpg',
     },
     {
       id: 'bl-2',
       title: 'Нежный пион',
+      composition: '7 пудровых пионов · 40 см',
+      status: 'Готов сейчас',
       price: 3900,
-      cat: 'calla',
+      cat: 'peony',
       image: './images/bouquet-2.jpg',
     },
     {
       id: 'bl-3',
       title: 'Персиковый микс',
+      composition: 'Кустовые розы и зелень · 45 см',
+      status: 'Соберём за 20 мин',
       price: 4200,
-      cat: 'lily',
+      cat: 'rose',
       image: './images/bouquet-3.jpg',
     },
     {
       id: 'bl-4',
       title: 'Голубая гортензия',
+      composition: '3 пышные гортензии · 45 см',
+      status: 'Готов сейчас',
       price: 4800,
-      cat: 'peony',
+      cat: 'hydrangea',
       image: './images/bouquet-4.jpg',
     },
   ],
@@ -39,6 +47,7 @@ const state = {
       id: 'BL-108',
       source: 'Галерея',
       title: 'Кремовые розы',
+      delivery: 'Доставка курьером · сегодня к 18:00',
       amount: 4400,
       client: 'Кристина · +7 (918) 442-10-18',
       status: 'Новый',
@@ -47,6 +56,7 @@ const state = {
       id: 'BL-107',
       source: 'Конструктор',
       title: 'Нежный пудровый · Пионы, Розы',
+      delivery: 'Самовывоз из студии',
       amount: 5000,
       client: 'Алексей · @alex_stv',
       status: 'В сборке',
@@ -55,12 +65,12 @@ const state = {
 };
 
 const MOODS = ['Нежный пудровый', 'Романтичный розовый', 'Белый воздушный', 'Яркий акцент'];
-const FLOWERS = ['Пионы', 'Розы', 'Каллы', 'Лилии', 'Гипсофила', 'На вкус флориста'];
+const FLOWERS = ['Пионы', 'Розы', 'Гортензии', 'Кустовые розы', 'Гипсофила', 'На вкус флориста'];
 const PRESETS = [
   './images/bouquet-1.jpg',
   './images/bouquet-2.jpg',
   './images/bouquet-3.jpg',
-  './images/hero-roses.jpg',
+  './images/bouquet-4.jpg',
 ];
 const STATUSES = ['Новый', 'В сборке', 'У курьера', 'Доставлен'];
 
@@ -78,6 +88,12 @@ function showToast(text) {
   }, 3400);
 }
 
+function syncFilterUI() {
+  document.querySelectorAll('[data-filter]').forEach((el) => {
+    el.classList.toggle('is-active', el.dataset.filter === state.filter);
+  });
+}
+
 function renderBouquets() {
   const grid = document.getElementById('bouquets-grid');
   const items =
@@ -91,12 +107,19 @@ function renderBouquets() {
       <article class="bouquet-card" data-bouquet-id="${b.id}">
         <div class="bouquet-frame">
           <img src="${b.image}" alt="${b.title}" loading="lazy" decoding="async" />
-          ${b.fromBot ? '<span class="bouquet-tag">Из ТГ-бота</span>' : ''}
+          <span class="bouquet-tag ${b.fromBot ? 'bouquet-tag-bot' : ''}">
+            ${b.fromBot ? 'Из ТГ-бота' : b.status || 'Готов сейчас'}
+          </span>
         </div>
         <div class="bouquet-meta">
           <span class="bouquet-name">${b.title}</span>
           <span class="bouquet-price">${fmt(b.price)}</span>
         </div>
+        <p class="bouquet-composition">${b.composition || 'Свежие цветы сегодняшней поставки'}</p>
+        <button type="button" class="bouquet-btn" data-order-bouquet="${b.id}">
+          <span>Выбрать</span>
+          <span aria-hidden="true">→</span>
+        </button>
       </article>`
     )
     .join('');
@@ -104,7 +127,8 @@ function renderBouquets() {
 
 function renderBuilder() {
   document.getElementById('mood-chips').innerHTML = MOODS.map(
-    (m) => `<button type="button" class="b-chip ${state.mood === m ? 'is-active' : ''}" data-mood="${m}">${m}</button>`
+    (m) =>
+      `<button type="button" class="b-chip ${state.mood === m ? 'is-active' : ''}" data-mood="${m}">${m}</button>`
   ).join('');
 
   document.getElementById('flower-chips').innerHTML = FLOWERS.map(
@@ -123,7 +147,6 @@ function renderBuilder() {
 function renderCrm() {
   const newCount = state.orders.filter((o) => o.status === 'Новый').length;
   document.getElementById('owner-count').textContent = newCount;
-  document.getElementById('header-orders-count').textContent = newCount;
   document.getElementById('crm-count').textContent = state.orders.length;
 
   document.getElementById('crm-orders').innerHTML = state.orders
@@ -132,7 +155,8 @@ function renderCrm() {
       <div class="crm-card">
         <div class="crm-top"><span>#${o.id} · ${o.source}</span><strong>${fmt(o.amount)}</strong></div>
         <div><strong>${o.title}</strong></div>
-        <div style="color:#847B7D;">${o.client}</div>
+        ${o.delivery ? `<div style="color:#675E60;">${o.delivery}</div>` : ''}
+        <div style="color:#675E60;">${o.client}</div>
         <button type="button" class="crm-status" data-order-id="${o.id}">Статус: ${o.status} ↻</button>
       </div>`
     )
@@ -153,19 +177,27 @@ let modalBouquet = null;
 function openModal(bouquet) {
   modalBouquet = bouquet;
   document.getElementById('modal-img').src = bouquet.image;
+  document.getElementById('modal-img').alt = bouquet.title;
   document.getElementById('modal-title').textContent = bouquet.title;
+  document.getElementById('modal-composition').textContent = bouquet.composition || '';
   document.getElementById('modal-price').textContent = fmt(bouquet.price);
+  document.getElementById('m-feedback').textContent = '';
   document.getElementById('order-modal').hidden = false;
 }
 
+function buildDeliveryLine(delivery, when) {
+  return when ? `${delivery} · ${when}` : delivery;
+}
+
 document.addEventListener('click', (e) => {
-  const catBtn = e.target.closest('[data-filter]');
-  if (catBtn) {
-    state.filter = catBtn.dataset.filter;
-    document.querySelectorAll('[data-filter]').forEach((el) => el.classList.remove('is-active'));
-    catBtn.classList.add('is-active');
+  const filterBtn = e.target.closest('[data-filter]');
+  if (filterBtn) {
+    state.filter = filterBtn.dataset.filter;
+    syncFilterUI();
     renderBouquets();
-    document.getElementById('bouquets-row').scrollIntoView({ behavior: 'smooth' });
+    if (filterBtn.classList.contains('cat-tile')) {
+      document.getElementById('bouquets-row').scrollIntoView({ behavior: 'smooth' });
+    }
     return;
   }
 
@@ -240,6 +272,8 @@ document.getElementById('builder-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const name = document.getElementById('b-name').value.trim();
   const phone = document.getElementById('b-phone').value.trim();
+  const delivery = document.getElementById('b-delivery').value;
+  const when = document.getElementById('b-when').value.trim();
   const consent = document.getElementById('b-consent').checked;
   const feedback = document.getElementById('b-feedback');
 
@@ -253,12 +287,13 @@ document.getElementById('builder-form').addEventListener('submit', (e) => {
     id,
     source: 'Конструктор',
     title: `${state.mood} · ${state.flowers.join(', ') || 'На вкус флориста'}`,
+    delivery: buildDeliveryLine(delivery, when),
     amount: state.budget,
     client: `${name} · ${phone}`,
     status: 'Новый',
   });
   renderCrm();
-  feedback.textContent = `Заявка #${id} отправлена флористу и появилась в мини-CRM.`;
+  feedback.textContent = `Заявка #${id} отправлена флористу. Пришлём фото до выезда курьера.`;
   showToast(`Заявка #${id} отправлена!`);
   e.target.reset();
   document.getElementById('b-consent').checked = true;
@@ -269,6 +304,8 @@ document.getElementById('modal-form').addEventListener('submit', (e) => {
   if (!modalBouquet) return;
   const name = document.getElementById('m-name').value.trim();
   const phone = document.getElementById('m-phone').value.trim();
+  const delivery = document.getElementById('m-delivery').value;
+  const when = document.getElementById('m-when').value.trim();
   const consent = document.getElementById('m-consent').checked;
   const feedback = document.getElementById('m-feedback');
   if (!name || !phone || !consent) {
@@ -282,6 +319,7 @@ document.getElementById('modal-form').addEventListener('submit', (e) => {
     id,
     source: 'Галерея',
     title: modalBouquet.title,
+    delivery: buildDeliveryLine(delivery, when),
     amount: modalBouquet.price,
     client: `${name} · ${phone}`,
     status: 'Новый',
@@ -303,6 +341,7 @@ document.getElementById('bot-file').addEventListener('change', (e) => {
 document.getElementById('bot-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const title = document.getElementById('bot-title').value.trim();
+  const composition = document.getElementById('bot-composition').value.trim();
   const price = Number(document.getElementById('bot-price').value) || 4500;
   if (!title) return;
 
@@ -310,11 +349,13 @@ document.getElementById('bot-form').addEventListener('submit', (e) => {
   state.bouquets.unshift({
     id: `bot-${Date.now()}`,
     title,
+    composition: composition || 'Свежая сборка из студии',
     price,
     cat: 'peony',
     image: state.botImage,
     fromBot: true,
   });
+  syncFilterUI();
   renderBouquets();
   document.getElementById('owner-drawer').hidden = true;
   document.getElementById('bouquets-row').scrollIntoView({ behavior: 'smooth' });
@@ -327,11 +368,6 @@ const openOwner = () => {
 };
 
 document.getElementById('owner-trigger').addEventListener('click', openOwner);
-document.getElementById('owner-header-btn').addEventListener('click', openOwner);
-document.getElementById('cart-open').addEventListener('click', () => {
-  openOwner();
-  document.querySelector('[data-dtab="crm"]').click();
-});
 document.getElementById('menu-owner-btn').addEventListener('click', openOwner);
 document.getElementById('drawer-close').addEventListener('click', () => {
   document.getElementById('owner-drawer').hidden = true;
@@ -355,6 +391,13 @@ document.getElementById('modal-close').addEventListener('click', () => {
 });
 document.getElementById('order-modal').addEventListener('click', (e) => {
   if (e.target.id === 'order-modal') e.target.hidden = true;
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  document.getElementById('order-modal').hidden = true;
+  document.getElementById('owner-drawer').hidden = true;
+  document.getElementById('nav-drawer').hidden = true;
 });
 
 const observer = new IntersectionObserver(

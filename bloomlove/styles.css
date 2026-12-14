@@ -4,11 +4,11 @@
   --surface: #FDF9FA;
   --ink: #5A5455;
   --ink-strong: #3F393A;
-  --ink-muted: #847B7D;
-  --pink: #FF89B8;
-  --pink-hover: #F272A6;
-  --script-pink: #E69BB4;
-  --border: rgba(90, 84, 85, 0.14);
+  --ink-muted: #675E60;
+  --pink: #C44577;
+  --pink-hover: #A93563;
+  --script-pink: #D97A9B;
+  --border: rgba(90, 84, 85, 0.16);
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-script: 'Great Vibes', cursive;
   --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -66,20 +66,77 @@ a {
   align-items: center;
 }
 
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menu-trigger {
+  display: none;
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 13px;
+  color: var(--ink-strong);
+}
+
+.desktop-nav a {
+  padding: 6px 0;
+  transition: color 0.2s ease;
+}
+
+.desktop-nav a:hover {
+  color: var(--pink);
+}
+
 .brand {
   font-family: var(--font-sans);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.24em;
   color: var(--ink-strong);
   text-align: center;
 }
 
-.header-icons {
+.header-right {
   justify-self: end;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 18px;
+}
+
+.header-phone {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-strong);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.header-phone:hover {
+  color: var(--pink);
+}
+
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 16px;
+  background: var(--pink);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.header-cta:hover {
+  background: var(--pink-hover);
 }
 
 .icon-btn {
@@ -103,23 +160,6 @@ a {
 .icon-btn svg {
   width: 18px;
   height: 18px;
-}
-
-.cart-dot {
-  position: absolute;
-  top: 2px;
-  right: 1px;
-  min-width: 15px;
-  height: 15px;
-  padding: 0 4px;
-  border-radius: 999px;
-  background: var(--pink);
-  color: #FFFFFF;
-  font-size: 9px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
 }
 
 /* 1. Editorial Hero: Giant FLOWERS + Overlapping Roses + "for you" */
@@ -183,50 +223,51 @@ a {
 
 .hero-frosted-note {
   position: absolute;
-  bottom: 22px;
+  bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(440px, 88vw);
-  padding: 11px 18px;
-  background: rgba(255, 250, 251, 0.72);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  width: min(460px, 88vw);
+  padding: 13px 20px;
+  background: rgba(255, 250, 251, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   text-align: center;
-  font-size: 11.5px;
-  line-height: 1.45;
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--ink-strong);
 }
 
-.hero-socials {
-  position: absolute;
-  left: 28px;
-  bottom: 24px;
-  z-index: 3;
+.hero-actions {
+  margin-top: 24px;
   display: flex;
-  gap: 8px;
-}
-
-.social-dot {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: rgba(255, 137, 184, 0.28);
-  color: #D46A94;
-  display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  gap: 18px;
+  position: relative;
+  z-index: 3;
 }
 
-.social-dot:hover {
-  background: var(--pink);
-  color: #FFFFFF;
+.hero-secondary-link {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-strong);
+  border-bottom: 1px solid rgba(63, 57, 58, 0.35);
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.social-dot svg {
-  width: 14px;
-  height: 14px;
+.hero-secondary-link:hover {
+  color: var(--pink);
+  border-color: var(--pink);
+}
+
+.hero-meta {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  text-align: center;
 }
 
 /* 2. Staggered 4-Column Botanical Categories */
@@ -318,11 +359,42 @@ a {
 }
 
 .banner-inner p {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.6;
   color: var(--ink-muted);
-  max-width: 440px;
-  margin: 0 auto 28px;
+  max-width: 480px;
+  margin: 0 auto 24px;
+}
+
+.filter-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.filter-pill {
+  min-height: 38px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-strong);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-pill:hover {
+  border-color: var(--pink);
+  color: var(--pink);
+}
+
+.filter-pill.is-active {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: #FFFFFF;
 }
 
 .pink-cta {
@@ -403,13 +475,17 @@ a {
   position: absolute;
   top: 10px;
   left: 10px;
-  padding: 3px 9px;
-  background: rgba(255, 137, 184, 0.92);
+  padding: 4px 10px;
+  background: rgba(63, 57, 58, 0.88);
   color: #FFFFFF;
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
+}
+
+.bouquet-tag-bot {
+  background: var(--pink);
 }
 
 .bouquet-meta {
@@ -421,16 +497,44 @@ a {
 
 .bouquet-name {
   font-family: var(--font-serif);
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 500;
   color: var(--ink-strong);
 }
 
 .bouquet-price {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-strong);
+  white-space: nowrap;
+}
+
+.bouquet-composition {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin: -4px 0 4px;
+}
+
+.bouquet-btn {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--pink);
+  background: transparent;
+  color: var(--pink);
+  font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 600;
-  color: var(--ink);
-  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.bouquet-card:hover .bouquet-btn,
+.bouquet-btn:hover {
+  background: var(--pink);
+  color: #FFFFFF;
 }
 
 /* 5. Soft Builder Section */
@@ -580,18 +684,20 @@ a {
 }
 
 .b-fields input[type='text'],
-.b-fields input[type='number'] {
-  min-height: 42px;
+.b-fields input[type='number'],
+.b-fields select {
+  min-height: 44px;
   padding: 0 13px;
   border: 1px solid var(--border);
   background: #FFFFFF;
   color: var(--ink-strong);
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 13.5px;
   outline: none;
 }
 
-.b-fields input:focus {
+.b-fields input:focus,
+.b-fields select:focus {
   border-color: var(--pink);
 }
 
@@ -615,11 +721,118 @@ a {
   min-height: 16px;
 }
 
+/* 6. Trust & FAQ Section */
+.trust-section {
+  padding: 72px 0 84px;
+  border-top: 1px solid var(--border);
+}
+
+.trust-head {
+  text-align: center;
+  max-width: 520px;
+  margin: 0 auto 42px;
+}
+
+.trust-head h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4.2vw, 48px);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+
+.trust-head p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-bottom: 48px;
+}
+
+.trust-item {
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+}
+
+.trust-num {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--pink);
+}
+
+.trust-item h3 {
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: 500;
+  color: var(--ink-strong);
+  margin: 8px 0 8px;
+}
+
+.trust-item p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.faq-list {
+  max-width: 720px;
+  margin: 0 auto;
+  border-top: 1px solid var(--border);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-item summary {
+  list-style: none;
+  padding: 18px 0;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ink-strong);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: '+';
+  font-family: var(--font-sans);
+  font-size: 18px;
+  color: var(--pink);
+}
+
+.faq-item[open] summary::after {
+  content: '−';
+}
+
+.faq-item p {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border);
-  padding: 28px 0;
-  font-size: 12px;
+  padding: 32px 0 84px;
+  font-size: 13px;
   color: var(--ink-muted);
 }
 
@@ -627,12 +840,36 @@ a {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 12px;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.footer-right {
+  align-items: flex-end;
 }
 
 .footer-brand {
   letter-spacing: 0.16em;
   color: var(--ink-strong);
+}
+
+.footer-meta {
+  margin: 0;
+}
+
+.footer-phone {
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+.footer-phone:hover {
+  color: var(--pink);
 }
 
 /* Floating Owner Badge */
@@ -752,10 +989,16 @@ a {
   margin: 0;
 }
 
+.modal-composition {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin: 2px 0 4px;
+}
+
 .modal-price {
   font-size: 14px;
   font-weight: 600;
-  color: #D46A94;
+  color: var(--pink);
 }
 
 .drawer-panel {
@@ -919,16 +1162,23 @@ a {
 }
 
 @media (max-width: 900px) {
+  .menu-trigger {
+    display: inline-flex;
+  }
+  .desktop-nav,
+  .header-phone {
+    display: none;
+  }
   .categories-grid,
   .bouquets-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .builder-grid {
+  .builder-grid,
+  .trust-grid {
     grid-template-columns: 1fr;
   }
-  .hero-socials {
-    position: static;
-    margin-top: 18px;
+  .footer-right {
+    align-items: flex-start;
   }
   .hero-script {
     right: 18px;
@@ -937,6 +1187,10 @@ a {
 }
 
 @media (max-width: 540px) {
+  .header-cta {
+    padding: 0 12px;
+    font-size: 11.5px;
+  }
   .cat-offset-2, .cat-offset-3, .cat-offset-4,
   .bouquet-card:nth-child(even) {
     margin-top: 0;

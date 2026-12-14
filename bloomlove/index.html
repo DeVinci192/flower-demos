@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BLOOMLOVE — Галерея цветов и букетов</title>
+    <title>BLOOMLOVE — Галерея цветов и букетов с доставкой за 60 минут</title>
     <meta
       name="description"
-      content="BLOOMLOVE — свежие букеты с доставкой за 60 минут. Витрина обновляется флористом через Telegram за 15 секунд."
+      content="BLOOMLOVE — свежие букеты от 2 500 ₽ с доставкой за 60 минут и фото перед отправкой. Витрина обновляется флористом через Telegram за 15 секунд."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://devinci192.github.io/flower-demos/bloomlove/" />
@@ -16,7 +16,7 @@
     <meta property="og:title" content="BLOOMLOVE — Галерея цветов" />
     <meta
       property="og:description"
-      content="Свежие букеты сегодняшней поставки с доставкой за 60 минут. Витрина обновляется через Telegram за 15 секунд."
+      content="Свежие букеты сегодняшней поставки от 2 500 ₽ с доставкой за 60 минут и фото до выезда курьера."
     />
     <meta property="og:image" content="https://devinci192.github.io/flower-demos/bloomlove/images/hero-roses.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -25,7 +25,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Manrope:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
@@ -34,58 +34,77 @@
         "@context": "https://schema.org",
         "@type": "Florist",
         "name": "BLOOMLOVE",
-        "description": "Свежие букеты сегодняшней поставки с доставкой за 60 минут и фото перед отправкой.",
+        "description": "Свежие букеты сегодняшней поставки от 2 500 ₽ с доставкой за 60 минут и фото перед отправкой.",
         "image": "https://devinci192.github.io/flower-demos/bloomlove/images/hero-roses.jpg",
-        "priceRange": "2500-15000 RUB"
+        "priceRange": "2500-15000 RUB",
+        "openingHours": "Mo-Su 09:00-22:00",
+        "telephone": "+7 (918) 000-00-00"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Вы пришлёте фото букета до отправки?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Да, после сборки флорист отправляет фото готового букета в Telegram или WhatsApp. Курьер выезжает только после вашего подтверждения."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Сколько стоит и сколько идёт доставка?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Доставляем по городу за 60 минут. При заказе от 4 000 ₽ доставка бесплатная, до 4 000 ₽ — 350 ₽. Самовывоз из студии бесплатный."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Как оплатить заказ и можно ли доставить анонимно?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Оплата переводом по СБП, картой или наличными при самовывозе. По вашему запросу курьер не назовёт имя отправителя."
+            }
+          }
+        ]
       }
     </script>
   </head>
   <body>
-    <!-- Minimal Top Header matching BLOOMLOVE 1:1 -->
+    <!-- Clean Editorial Header -->
     <header class="site-header" id="top">
       <div class="container header-inner">
-        <button type="button" class="icon-btn" id="menu-open" aria-label="Меню">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-            <path d="M4 7h16M4 12h12M4 17h16" stroke-linecap="round" />
-          </svg>
-        </button>
+        <div class="header-left">
+          <button type="button" class="icon-btn menu-trigger" id="menu-open" aria-label="Открыть меню">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M4 7h16M4 12h12M4 17h16" stroke-linecap="round" />
+            </svg>
+          </button>
+          <nav class="desktop-nav" aria-label="Основная навигация">
+            <a href="#bouquets-row">Каталог</a>
+            <a href="#builder">Собрать букет</a>
+            <a href="#delivery">Доставка</a>
+          </nav>
+        </div>
 
         <a href="#top" class="brand">BLOOMLOVE</a>
 
-        <div class="header-icons">
-          <a href="#catalog" class="icon-btn" aria-label="Поиск букетов">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <circle cx="11" cy="11" r="6.5" />
-              <path d="M16 16l4 4" stroke-linecap="round" />
-            </svg>
-          </a>
-          <a href="#builder" class="icon-btn" aria-label="Собрать букет">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" stroke-linejoin="round" />
-            </svg>
-          </a>
-          <button type="button" class="icon-btn" id="owner-header-btn" aria-label="Режим владельца: ТГ-бот и CRM">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <circle cx="12" cy="8" r="3.5" />
-              <path d="M5.5 19.5c1.2-3 3.7-4.5 6.5-4.5s5.3 1.5 6.5 4.5" stroke-linecap="round" />
-            </svg>
-          </button>
-          <button type="button" class="icon-btn cart-btn" id="cart-open" aria-label="Заявки">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M6 8h12l-1 11H7L6 8Z" stroke-linejoin="round" />
-              <path d="M9 8V6a3 3 0 0 1 6 0v2" />
-            </svg>
-            <span class="cart-dot" id="header-orders-count">2</span>
-          </button>
+        <div class="header-right">
+          <a href="tel:+79180000000" class="header-phone">+7 (918) 000-00-00</a>
+          <a href="#bouquets-row" class="header-cta">Выбрать букет</a>
         </div>
       </div>
     </header>
 
     <main>
-      <!-- 1. Editorial Hero: Giant FLOWERS + Overlapping Roses + "for you" -->
+      <!-- 1. Editorial Hero: Giant FLOWERS + Overlapping Roses + Clear Buyer Offer & CTA -->
       <section class="hero">
         <div class="container hero-stage">
-          <h1 class="hero-wordmark" aria-label="FLOWERS for you">FLOWERS</h1>
+          <h1 class="hero-wordmark" aria-label="FLOWERS for you — свежие букеты с доставкой">FLOWERS</h1>
           <span class="hero-script" aria-hidden="true">for you</span>
 
           <div class="hero-flower-wrap">
@@ -96,80 +115,70 @@
               fetchpriority="high"
             />
             <div class="hero-frosted-note">
-              Свежие букеты сегодняшней поставки на день рождения, свидание или просто без повода.
-              Пришлём фото до выезда курьера.
+              Свежие букеты от 2 500 ₽ с доставкой за 60 минут. Пришлём фото готового букета до выезда курьера.
             </div>
           </div>
 
-          <!-- Pastel pink social circles on the left -->
-          <div class="hero-socials" aria-label="Мессенджеры">
-            <a href="#builder" class="social-dot" aria-label="Instagram / Галерея">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                <rect x="4" y="4" width="16" height="16" rx="4.5" />
-                <circle cx="12" cy="12" r="3.5" />
-              </svg>
+          <div class="hero-actions">
+            <a href="#bouquets-row" class="pink-cta">
+              <span>Выбрать букет</span>
+              <span class="cta-arrow" aria-hidden="true">→</span>
             </a>
-            <a href="#builder" class="social-dot" aria-label="Telegram">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                <path d="M20 5L3.5 11.5l5.5 2 2 5.5 3-3.5 4.5 2.5L20 5Z" stroke-linejoin="round" />
-              </svg>
-            </a>
-            <a href="#builder" class="social-dot" aria-label="VK / WhatsApp">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                <path d="M5 12c0-3.9 3.1-7 7-7s7 3.1 7 7-3.1 7-7 7c-1.2 0-2.3-.3-3.3-.8L5 19l.8-3.7A6.9 6.9 0 0 1 5 12Z" stroke-linejoin="round" />
-              </svg>
-            </a>
+            <a href="#builder" class="hero-secondary-link">Собрать под свой бюджет</a>
           </div>
+          <p class="hero-meta">Ежедневно 09:00–22:00 · Бесплатная открытка к каждому заказу</p>
         </div>
       </section>
 
-      <!-- 2. Staggered 4-Column Botanical Categories -->
+      <!-- 2. Staggered 4-Column Botanical Categories (100% matched to actual photos & filters) -->
       <section class="categories-section reveal" id="categories">
         <div class="container">
           <div class="categories-grid" id="categories-grid">
             <button type="button" class="cat-tile cat-offset-1" data-filter="peony">
               <div class="cat-frame cat-sq">
-                <img src="./images/cat-peony.jpg" alt="Пионы" loading="lazy" decoding="async" />
+                <img src="./images/cat-peony.jpg" alt="Букеты с пионами" loading="lazy" decoding="async" />
               </div>
               <span class="cat-label">Пионы</span>
             </button>
 
-            <button type="button" class="cat-tile cat-offset-2" data-filter="calla">
+            <button type="button" class="cat-tile cat-offset-2" data-filter="hydrangea">
               <div class="cat-frame cat-port">
-                <img src="./images/cat-calla.jpg" alt="Каллы" loading="lazy" decoding="async" />
+                <img src="./images/cat-calla.jpg" alt="Букеты с гортензией" loading="lazy" decoding="async" />
               </div>
-              <span class="cat-label">Каллы</span>
+              <span class="cat-label">Гортензии</span>
             </button>
 
-            <button type="button" class="cat-tile cat-offset-3" data-filter="lily">
+            <button type="button" class="cat-tile cat-offset-3" data-filter="rose">
               <div class="cat-frame cat-tall">
-                <img src="./images/cat-lily.jpg" alt="Лилии" loading="lazy" decoding="async" />
+                <img src="./images/cat-lily.jpg" alt="Букеты с розами" loading="lazy" decoding="async" />
               </div>
-              <span class="cat-label">Лилии</span>
+              <span class="cat-label">Розы</span>
             </button>
 
             <button type="button" class="cat-tile cat-offset-4 is-active" data-filter="all">
               <div class="cat-frame cat-port">
-                <img src="./images/cat-crimson.jpg" alt="Все цветы" loading="lazy" decoding="async" />
+                <img src="./images/cat-crimson.jpg" alt="Все букеты в наличии" loading="lazy" decoding="async" />
               </div>
-              <span class="cat-label">Все цветы</span>
+              <span class="cat-label">Все букеты</span>
             </button>
           </div>
         </div>
       </section>
 
-      <!-- 3. Centered Editorial Banner: ГАЛЕРЕЯ ЦВЕТОВ + Pink CTA -->
+      <!-- 3. Centered Editorial Banner: ГАЛЕРЕЯ ЦВЕТОВ -->
       <section class="gallery-banner reveal" id="catalog">
         <div class="container banner-inner">
           <h2>ГАЛЕРЕЯ ЦВЕТОВ</h2>
           <p>
-            Собрали на витрине букеты из сегодняшней поставки. Выберите готовый вариант ниже или
-            закажите сборку под свой бюджет.
+            Собрали на витрине букеты из сегодняшней поставки. Нажмите на любой букет, чтобы оформить
+            доставку или самовывоз за 30 секунд.
           </p>
-          <a href="#bouquets-row" class="pink-cta">
-            <span>В каталог</span>
-            <span class="cta-arrow" aria-hidden="true">→</span>
-          </a>
+          <div class="filter-bar" id="filter-bar" role="group" aria-label="Фильтр букетов">
+            <button type="button" class="filter-pill is-active" data-filter="all">Все букеты</button>
+            <button type="button" class="filter-pill" data-filter="rose">Розы</button>
+            <button type="button" class="filter-pill" data-filter="peony">Пионы</button>
+            <button type="button" class="filter-pill" data-filter="hydrangea">Гортензии</button>
+          </div>
         </div>
       </section>
 
@@ -185,7 +194,7 @@
         <div class="container">
           <div class="builder-head">
             <h2>СОБЕРИТЕ БУКЕТ</h2>
-            <p>Укажите гамму, пару любимых цветов и сумму. Флорист соберёт букет и пришлёт фото перед выездом курьера.</p>
+            <p>Укажите гамму, любимые цветы и сумму. Флорист соберёт букет и пришлёт фото перед выездом курьера.</p>
           </div>
 
           <form id="builder-form" class="builder-grid" novalidate>
@@ -220,6 +229,11 @@
                 <div class="b-sum-total"><span>Бюджет</span><strong id="s-budget">4 500 ₽</strong></div>
               </div>
               <div class="b-fields">
+                <select id="b-delivery" aria-label="Способ получения">
+                  <option value="Доставка курьером">Доставка курьером (60 мин)</option>
+                  <option value="Самовывоз из студии">Самовывоз из студии (бесплатно)</option>
+                </select>
+                <input id="b-when" type="text" placeholder="Когда и куда доставить (например, сегодня к 18:00)" />
                 <input id="b-name" type="text" required placeholder="Ваше имя" />
                 <input id="b-phone" type="text" required placeholder="Телефон или Telegram" />
                 <input id="b-note" type="text" placeholder="Текст для открытки (бесплатно)" />
@@ -237,15 +251,62 @@
           </form>
         </div>
       </section>
+
+      <!-- 6. Delivery Conditions & FAQ (Buyer Trust) -->
+      <section class="trust-section reveal" id="delivery">
+        <div class="container">
+          <div class="trust-head">
+            <h2>ДОСТАВКА И ГАРАНТИИ</h2>
+            <p>Честные условия без скрытых доплат за упаковку и открытку.</p>
+          </div>
+
+          <div class="trust-grid">
+            <div class="trust-item">
+              <span class="trust-num">01</span>
+              <h3>Доставка за 60 минут</h3>
+              <p>При заказе от 4 000 ₽ доставим бесплатно, до 4 000 ₽ — 350 ₽ по городу. Самовывоз бесплатно.</p>
+            </div>
+            <div class="trust-item">
+              <span class="trust-num">02</span>
+              <h3>Фото до выезда курьера</h3>
+              <p>Отправляем фото собранного букета в Telegram или WhatsApp. Вы точно видите, что получит адресат.</p>
+            </div>
+            <div class="trust-item">
+              <span class="trust-num">03</span>
+              <h3>Свежесть и открытка</h3>
+              <p>Цветы сегодняшней поставки, подкормка для стойкости и фирменная открытка с вашим текстом — в подарок.</p>
+            </div>
+          </div>
+
+          <div class="faq-list" aria-label="Частые вопросы">
+            <details class="faq-item">
+              <summary>Вы пришлёте фото букета до отправки?</summary>
+              <p>Да, флорист сфотографирует готовый букет при дневном свете и пришлёт вам в мессенджер. Курьер выезжает только после вашего «ок».</p>
+            </details>
+            <details class="faq-item">
+              <summary>Как оплатить заказ и можно ли привезти анонимно?</summary>
+              <p>Оплата по СБП, картой или наличными при самовывозе. Если нужен сюрприз — курьер не назовёт имя отправителя.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Что если нужного цветка нет прямо сейчас?</summary>
+              <p>Витрина обновляется напрямую из студии через Telegram за 15 секунд. Если какой-то сорт разобрали, флорист сразу предложит равноценную замену и согласует по фото.</p>
+            </details>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <!-- Clean Blush Footer -->
-    <footer class="site-footer">
+    <!-- Clean Blush Footer with Real Contacts -->
+    <footer class="site-footer" id="contacts">
       <div class="container footer-inner">
-        <div>
-          <strong class="footer-brand">BLOOMLOVE</strong> · Свежие букеты с доставкой за 60 минут
+        <div class="footer-col">
+          <strong class="footer-brand">BLOOMLOVE</strong>
+          <p class="footer-meta">Ежедневно 09:00–22:00 · Доставка за 60 минут · Самовывоз из студии</p>
         </div>
-        <div class="footer-credit">Демо-версия. Подготовил DeVinchi</div>
+        <div class="footer-col footer-right">
+          <a href="tel:+79180000000" class="footer-phone">+7 (918) 000-00-00</a>
+          <span class="footer-credit">Демо-версия. Подготовил DeVinchi</span>
+        </div>
       </div>
     </footer>
 
@@ -268,8 +329,10 @@
         </div>
         <nav class="drawer-nav">
           <a href="#categories" data-close-menu>Категории цветов</a>
-          <a href="#catalog" data-close-menu>Галерея цветов</a>
+          <a href="#bouquets-row" data-close-menu>Галерея цветов</a>
           <a href="#builder" data-close-menu>Собрать букет</a>
+          <a href="#delivery" data-close-menu>Доставка и гарантии</a>
+          <a href="tel:+79180000000" data-close-menu>+7 (918) 000-00-00</a>
           <button type="button" id="menu-owner-btn" class="drawer-nav-btn">Режим владельца (ТГ-бот)</button>
         </nav>
       </aside>
@@ -277,16 +340,22 @@
 
     <!-- Quick Order Modal -->
     <div id="order-modal" class="modal-backdrop" hidden>
-      <div class="modal-box" role="dialog" aria-modal="true">
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <button type="button" class="close-btn" id="modal-close" aria-label="Закрыть">×</button>
         <div class="modal-top">
           <img id="modal-img" src="" alt="" />
           <div>
             <h3 id="modal-title"></h3>
+            <div id="modal-composition" class="modal-composition"></div>
             <div id="modal-price" class="modal-price"></div>
           </div>
         </div>
         <form id="modal-form" class="b-fields" novalidate>
+          <select id="m-delivery" aria-label="Способ получения">
+            <option value="Доставка курьером">Доставка курьером (60 мин)</option>
+            <option value="Самовывоз из студии">Самовывоз из студии (бесплатно)</option>
+          </select>
+          <input id="m-when" type="text" placeholder="Когда и куда доставить (например, сегодня к 18:00)" />
           <input id="m-name" type="text" required placeholder="Ваше имя" />
           <input id="m-phone" type="text" required placeholder="Телефон или Telegram" />
           <input id="m-note" type="text" placeholder="Открытка (бесплатно)" />
@@ -331,6 +400,7 @@
               <input type="file" id="bot-file" accept="image/*" hidden />
             </label>
             <input id="bot-title" type="text" required value="Нежный пион" placeholder="Название букета" />
+            <input id="bot-composition" type="text" value="7 пудровых пионов · 40 см" placeholder="Состав и размер" />
             <input id="bot-price" type="number" min="1000" step="100" value="4600" placeholder="Цена ₽" />
             <button type="submit" class="pink-cta pink-cta-full">
               <span>Выложить на витрину</span>
