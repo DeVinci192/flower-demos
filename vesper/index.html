@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vesper Flora — Ателье живых форм и авторской флористики</title>
+    <meta
+      name="description"
+      content="Vesper Flora — флористическое ателье. Авторские букеты, коллекция Ноктюрн, индивидуальные композиции и доставка с фото перед отправкой."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content="Vesper Flora — Форма, лепесток, свет" />
+    <meta
+      property="og:description"
+      content="Ботанические композиции, собранные со смыслом. Витрина с обновлением через Telegram-бота за 15 секунд."
+    />
+    <meta property="og:image" content="https://devinci192.github.io/flower-demos/vesper/images/hero-calla.jpg" />
+
+    <link rel="preload" as="image" href="./images/hero-calla.jpg" fetchpriority="high" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Minimal Deep Burgundy Header -->
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a href="#top" class="brand">Vesper Flora</a>
+        <nav class="nav" aria-label="Навигация">
+          <a href="#bouquets">Букеты</a>
+          <a href="#philosophy">Философия</a>
+          <a href="#commissions">На заказ</a>
+          <a href="#visit">Визит</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. Hero with Real CSS Fluted Glass -->
+      <section class="hero">
+        <img
+          src="./images/hero-calla.jpg"
+          alt="Скульптурные белые каллы на глубоком бордовом фоне"
+          class="hero-bg"
+          fetchpriority="high"
+        />
+        <div class="hero-vignette" aria-hidden="true"></div>
+        <div class="hero-fluted-glass" aria-hidden="true"></div>
+
+        <div class="container hero-overlay">
+          <div class="hero-copy">
+            <h1>Форма, лепесток, свет</h1>
+            <p>Ботанические композиции, собранные со смыслом</p>
+            <a href="#bouquets" class="ghost-btn">Открыть Vesper</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Manifesto Band -->
+      <section class="manifesto-band" id="philosophy">
+        <div class="container manifesto-inner">
+          <h2>Ателье живых форм.</h2>
+          <span class="manifesto-rule" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <!-- 3. Parchment 3-Column Fine-Art Gallery -->
+      <section class="gallery-section reveal" id="bouquets">
+        <div class="container">
+          <div class="gallery-grid" id="gallery-grid"></div>
+        </div>
+      </section>
+
+      <!-- 4. Full-Bleed Architectural Collection Section -->
+      <section class="collection-section reveal" id="collection">
+        <img
+          src="./images/collection-orchid.jpg"
+          alt="Белые орхидеи и бордовая листва на фоне тёплой лепнины"
+          class="collection-bg"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="collection-scrim" aria-hidden="true"></div>
+        <div class="container collection-inner">
+          <div class="collection-copy">
+            <h2>Коллекция<br />Ноктюрн</h2>
+            <a href="#commissions" class="ghost-btn ghost-btn-light">Смотреть коллекцию</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Bespoke Commission / Bouquet Builder -->
+      <section class="commission-section reveal" id="commissions">
+        <div class="container">
+          <div class="commission-head">
+            <div>
+              <div class="eyebrow">Индивидуальный заказ</div>
+              <h2 class="section-serif">Соберите композицию под повод</h2>
+            </div>
+            <p class="commission-note">
+              Выберите характер, любимые цветы и комфортный бюджет. Флорист соберёт букет из свежей
+              поставки и пришлёт фото перед выездом курьера.
+            </p>
+          </div>
+
+          <form id="commission-form" class="commission-grid" novalidate>
+            <div class="commission-controls">
+              <div class="control-group">
+                <div class="control-label">01 · Характер композиции</div>
+                <div class="chip-grid" id="mood-chips"></div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">02 · Основные цветы (до 3)</div>
+                <div class="chip-row" id="flower-chips"></div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <span class="control-label">03 · Бюджет</span>
+                  <span class="budget-readout" id="budget-readout">6 500 ₽</span>
+                </div>
+                <input
+                  type="range"
+                  id="budget-range"
+                  min="3500"
+                  max="25000"
+                  step="500"
+                  value="6500"
+                  class="budget-slider"
+                />
+                <div class="budget-scale">
+                  <span>3 500 ₽</span>
+                  <span>10 000 ₽</span>
+                  <span>25 000 ₽</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="commission-summary">
+              <div class="summary-card">
+                <div class="summary-title">Бриф для флориста</div>
+                <div class="summary-lines">
+                  <div><span>Характер</span><strong id="sum-mood">Тихая церемония</strong></div>
+                  <div><span>Цветы</span><strong id="sum-flowers">Каллы, Бордовые пионы</strong></div>
+                  <div class="summary-total"><span>Ориентир</span><strong id="sum-budget">6 500 ₽</strong></div>
+                </div>
+
+                <div class="form-fields">
+                  <input id="c-name" type="text" required placeholder="Ваше имя" />
+                  <input id="c-phone" type="text" required placeholder="Телефон или Telegram" />
+                  <input id="c-note" type="text" placeholder="Текст для открытки (по желанию)" />
+                  <label class="consent">
+                    <input type="checkbox" id="c-consent" required checked />
+                    <span>Соглашаюсь на обработку персональных данных (152-ФЗ).</span>
+                  </label>
+                </div>
+
+                <button type="submit" class="solid-btn">Отправить заявку флористу</button>
+                <div id="c-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 6. Atelier Visit & Philosophy Footer Band -->
+      <section class="visit-section" id="visit">
+        <div class="container visit-grid">
+          <div class="visit-brand">
+            <div class="brand-large">Vesper Flora</div>
+            <p>
+              Живая витрина обновляется флористом через Telegram за 15 секунд — без сложных админок.
+              Пришлём фото готовой композиции до оплаты и выезда курьера.
+            </p>
+          </div>
+
+          <div class="visit-col">
+            <div class="visit-label">Ателье</div>
+            <p>Центр города · ул. Цветочная, 14</p>
+            <p>Ежедневно 09:00 — 22:00</p>
+          </div>
+
+          <div class="visit-col">
+            <div class="visit-label">Связь</div>
+            <p><a href="tel:+79990000000">+7 (999) 000-00-00</a></p>
+            <p>Telegram · WhatsApp · Доставка 60 мин</p>
+          </div>
+        </div>
+
+        <div class="container footer-bottom">
+          <span>© 2026 Vesper Flora</span>
+          <span>Демо-версия. Подготовил DeVinchi</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Owner Mode Badge (TG Bot + CRM Demo) -->
+    <button type="button" id="owner-trigger" class="owner-badge" aria-label="Открыть режим владельца: тест ТГ-бота и CRM">
+      <span class="owner-dot" aria-hidden="true"></span>
+      <span class="owner-badge-text">
+        <small>Режим владельца</small>
+        <strong>ТГ-бот + CRM</strong>
+      </span>
+      <span class="owner-count" id="owner-count">2</span>
+    </button>
+
+    <!-- Quick Order Modal -->
+    <div id="order-modal" class="modal-backdrop" hidden>
+      <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button type="button" class="modal-close" id="modal-close" aria-label="Закрыть">×</button>
+        <div class="modal-header">
+          <img id="modal-img" src="" alt="" />
+          <div>
+            <div class="eyebrow">Оформление заказа</div>
+            <h3 id="modal-title"></h3>
+            <div id="modal-price" class="modal-price"></div>
+          </div>
+        </div>
+        <form id="modal-form" class="form-fields" novalidate>
+          <input id="m-name" type="text" required placeholder="Ваше имя" />
+          <input id="m-phone" type="text" required placeholder="Телефон или Telegram" />
+          <input id="m-note" type="text" placeholder="Подписать открытку (бесплатно)" />
+          <label class="consent">
+            <input type="checkbox" id="m-consent" required checked />
+            <span>Соглашаюсь на обработку персональных данных (152-ФЗ).</span>
+          </label>
+          <button type="submit" class="solid-btn">Заказать композицию</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Owner Mode Drawer (TG Bot + Mini-CRM) -->
+    <div id="owner-drawer" class="drawer-backdrop" hidden>
+      <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Режим владельца">
+        <div class="drawer-head">
+          <div>
+            <div class="eyebrow">Демо для владельца салона</div>
+            <h3>Telegram-бот + Мини-CRM</h3>
+          </div>
+          <button type="button" class="modal-close" id="drawer-close" aria-label="Закрыть">×</button>
+        </div>
+
+        <div class="drawer-tabs">
+          <button type="button" class="drawer-tab is-active" data-dtab="bot">Бот-витрина</button>
+          <button type="button" class="drawer-tab" data-dtab="crm">Заявки (<span id="crm-count">2</span>)</button>
+        </div>
+
+        <div id="dpanel-bot" class="drawer-body">
+          <p class="drawer-hint">
+            Флорист скидывает фото и цену в Telegram — через 15 секунд композиция появляется в галерее
+            выше. Попробуйте прямо сейчас:
+          </p>
+          <form id="bot-form" class="form-fields">
+            <div class="preset-strip" id="bot-presets"></div>
+            <label class="upload-link">
+              Загрузить своё фото с телефона / ПК
+              <input type="file" id="bot-file" accept="image/*" hidden />
+            </label>
+            <input id="bot-title" type="text" required value="Бархатный ирис" placeholder="Название букета" />
+            <input id="bot-price" type="number" min="1000" step="100" value="6200" placeholder="Цена в ₽" />
+            <button type="submit" class="solid-btn">Опубликовать на витрине</button>
+          </form>
+        </div>
+
+        <div id="dpanel-crm" class="drawer-body" hidden>
+          <div id="crm-orders" class="crm-list"></div>
+        </div>
+      </aside>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
