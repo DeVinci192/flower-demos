@@ -118,39 +118,61 @@ a {
   );
 }
 
-/* Signature ribbed / fluted glass panel on the right */
+/* Signature vertical fluted / reeded glass partition on the right half */
 .hero-fluted-glass {
   position: absolute;
   top: 0;
   right: 0;
   bottom: 0;
-  width: 44%;
-  backdrop-filter: blur(5px) saturate(1.06);
-  -webkit-backdrop-filter: blur(5px) saturate(1.06);
+  width: 50%;
+  backdrop-filter: blur(10px) saturate(1.12) contrast(1.04);
+  -webkit-backdrop-filter: blur(10px) saturate(1.12) contrast(1.04);
   background:
+    /* 1. Soft atmospheric scrim so headline & CTA stay crisp */
+    linear-gradient(
+      90deg,
+      rgba(36, 4, 7, 0.14) 0%,
+      rgba(36, 4, 7, 0.34) 45%,
+      rgba(28, 3, 6, 0.54) 100%
+    ),
+    /* 2. Sharp vertical specular edge glints on each glass rib */
     repeating-linear-gradient(
       90deg,
-      rgba(255, 245, 235, 0.11) 0px,
-      rgba(255, 245, 235, 0.02) 5px,
-      rgba(24, 2, 5, 0.24) 9px,
-      rgba(255, 245, 235, 0.07) 14px
+      rgba(255, 248, 240, 0.24) 0px,
+      rgba(255, 248, 240, 0.06) 2px,
+      transparent 4px,
+      transparent 20px,
+      rgba(255, 248, 240, 0.14) 21px,
+      rgba(255, 248, 240, 0.24) 22px
+    ),
+    /* 3. Convex vertical reeds: light crest -> refraction shadow trough */
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 244, 234, 0.12) 0px,
+      rgba(255, 244, 234, 0.03) 7px,
+      rgba(18, 2, 4, 0.36) 13px,
+      rgba(18, 2, 4, 0.18) 18px,
+      rgba(255, 244, 234, 0.12) 22px
     );
-  border-left: 1px solid rgba(242, 235, 225, 0.14);
+  border-left: 1px solid rgba(242, 235, 225, 0.28);
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.16),
+    -14px 0 34px rgba(18, 2, 4, 0.3);
 }
 
 .hero-overlay {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   width: 100%;
-  padding-top: 80px;
-  padding-bottom: 56px;
+  padding-top: 84px;
+  padding-bottom: 58px;
   display: flex;
   justify-content: flex-end;
 }
 
 .hero-copy {
-  width: 44%;
-  padding-left: 28px;
+  width: 48%;
+  padding-left: 36px;
 }
 
 .hero-copy h1 {
@@ -160,14 +182,16 @@ a {
   line-height: 1.05;
   margin: 0 0 12px;
   color: var(--parchment);
+  text-shadow: 0 2px 22px rgba(20, 2, 4, 0.58);
 }
 
 .hero-copy p {
   margin: 0 0 26px;
   font-size: 14px;
-  font-weight: 300;
-  color: rgba(242, 235, 225, 0.88);
+  font-weight: 400;
+  color: rgba(250, 245, 238, 0.94);
   letter-spacing: 0.02em;
+  text-shadow: 0 1px 12px rgba(20, 2, 4, 0.55);
 }
 
 .ghost-btn {
@@ -177,12 +201,13 @@ a {
   min-height: 44px;
   padding: 0 28px;
   border-radius: 999px;
-  border: 1px solid rgba(242, 235, 225, 0.7);
-  background: rgba(43, 4, 8, 0.26);
-  backdrop-filter: blur(6px);
+  border: 1px solid rgba(242, 235, 225, 0.78);
+  background: rgba(34, 4, 7, 0.44);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: var(--parchment);
   font-size: 13px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.04em;
   cursor: pointer;
   transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
