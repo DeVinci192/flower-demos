@@ -3,31 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vesper Flora — Ателье живых форм и авторской флористики</title>
+    <title>Vesper Flora — Ателье живых форм</title>
     <meta
       name="description"
-      content="Vesper Flora — флористическое ателье. Авторские букеты, коллекция Ноктюрн, индивидуальные композиции и доставка с фото перед отправкой."
+      content="Vesper Flora — флористическое ателье. Форма, лепесток, свет. Авторские композиции, коллекция Ноктюрн и обновление витрины через Telegram."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:title" content="Vesper Flora — Форма, лепесток, свет" />
-    <meta
-      property="og:description"
-      content="Ботанические композиции, собранные со смыслом. Витрина с обновлением через Telegram-бота за 15 секунд."
-    />
     <meta property="og:image" content="https://devinci192.github.io/flower-demos/vesper/images/hero-calla.jpg" />
 
     <link rel="preload" as="image" href="./images/hero-calla.jpg" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <!-- Minimal Deep Burgundy Header -->
+    <!-- Header matching Vesper Flora 1:1 -->
     <header class="site-header" id="top">
       <div class="container header-inner">
         <a href="#top" class="brand">Vesper Flora</a>
@@ -41,16 +37,12 @@
     </header>
 
     <main>
-      <!-- 1. Hero with Real CSS Fluted Glass -->
+      <!-- 1. Hero with Real Optical Vertical Reeded / Fluted Glass -->
       <section class="hero">
-        <img
-          src="./images/hero-calla.jpg"
-          alt="Скульптурные белые каллы на глубоком бордовом фоне"
-          class="hero-bg"
-          fetchpriority="high"
-        />
-        <div class="hero-vignette" aria-hidden="true"></div>
-        <div class="hero-fluted-glass" aria-hidden="true"></div>
+        <div class="hero-photo" aria-hidden="true"></div>
+
+        <!-- Real multi-reed optical refraction glass partition on the right half -->
+        <div class="fluted-partition" id="fluted-partition" aria-hidden="true"></div>
 
         <div class="container hero-overlay">
           <div class="hero-copy">
@@ -61,7 +53,7 @@
         </div>
       </section>
 
-      <!-- 2. Manifesto Band -->
+      <!-- 2. Deep Oxblood Manifesto Band -->
       <section class="manifesto-band" id="philosophy">
         <div class="container manifesto-inner">
           <h2>Ателье живых форм.</h2>
@@ -69,15 +61,15 @@
         </div>
       </section>
 
-      <!-- 3. Parchment 3-Column Fine-Art Gallery -->
-      <section class="gallery-section reveal" id="bouquets">
+      <!-- 3. Warm Alabaster Parchment 3-Column Gallery -->
+      <section class="gallery-section" id="bouquets">
         <div class="container">
           <div class="gallery-grid" id="gallery-grid"></div>
         </div>
       </section>
 
-      <!-- 4. Full-Bleed Architectural Collection Section -->
-      <section class="collection-section reveal" id="collection">
+      <!-- 4. The Nocturne Collection — Full-Bleed Architectural Moulding -->
+      <section class="collection-section" id="collection">
         <img
           src="./images/collection-orchid.jpg"
           alt="Белые орхидеи и бордовая листва на фоне тёплой лепнины"
@@ -89,12 +81,12 @@
         <div class="container collection-inner">
           <div class="collection-copy">
             <h2>Коллекция<br />Ноктюрн</h2>
-            <a href="#commissions" class="ghost-btn ghost-btn-light">Смотреть коллекцию</a>
+            <a href="#commissions" class="ghost-btn ghost-btn-collection">Смотреть коллекцию</a>
           </div>
         </div>
       </section>
 
-      <!-- 5. Bespoke Commission / Bouquet Builder -->
+      <!-- 5. Bespoke Commission Builder -->
       <section class="commission-section reveal" id="commissions">
         <div class="container">
           <div class="commission-head">
@@ -169,7 +161,7 @@
         </div>
       </section>
 
-      <!-- 6. Atelier Visit & Philosophy Footer Band -->
+      <!-- 6. Atelier Visit & Footer -->
       <section class="visit-section" id="visit">
         <div class="container visit-grid">
           <div class="visit-brand">
@@ -200,7 +192,7 @@
       </section>
     </main>
 
-    <!-- Floating Owner Mode Badge (TG Bot + CRM Demo) -->
+    <!-- Floating Owner Mode Badge -->
     <button type="button" id="owner-trigger" class="owner-badge" aria-label="Открыть режим владельца: тест ТГ-бота и CRM">
       <span class="owner-dot" aria-hidden="true"></span>
       <span class="owner-badge-text">
@@ -235,7 +227,7 @@
       </div>
     </div>
 
-    <!-- Owner Mode Drawer (TG Bot + Mini-CRM) -->
+    <!-- Owner Mode Drawer -->
     <div id="owner-drawer" class="drawer-backdrop" hidden>
       <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Режим владельца">
         <div class="drawer-head">

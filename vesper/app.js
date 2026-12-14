@@ -67,6 +67,32 @@ function showToast(text) {
   }, 3600);
 }
 
+function buildFlutedGlass() {
+  const partition = document.getElementById('fluted-partition');
+  const hero = document.querySelector('.hero');
+  if (!partition || !hero) return;
+
+  const reedCount = window.innerWidth < 900 ? 22 : 28;
+  const heroRect = hero.getBoundingClientRect();
+  const partRect = partition.getBoundingClientRect();
+  const partOffsetLeft = partRect.left - heroRect.left;
+  const reedWidth = partRect.width / reedCount;
+
+  partition.innerHTML = '';
+  for (let i = 0; i < reedCount; i += 1) {
+    const reed = document.createElement('span');
+    reed.className = 'flute-reed';
+    // Shift background slice inside each reed to create real cylindrical optical refraction
+    const sliceX = -(partOffsetLeft + i * reedWidth) + 14;
+    reed.style.setProperty('--hero-w', `${heroRect.width}px`);
+    reed.style.setProperty('--hero-h', `${heroRect.height}px`);
+    reed.style.setProperty('--reed-bg-x', `${sliceX}px`);
+    partition.appendChild(reed);
+  }
+}
+
+window.addEventListener('resize', buildFlutedGlass);
+
 function renderGallery() {
   const grid = document.getElementById('gallery-grid');
   grid.innerHTML = state.bouquets
@@ -78,7 +104,6 @@ function renderGallery() {
           <div class="art-hover-bar">Заказать · ${fmt(b.price)}</div>
         </div>
         <h3 class="art-title">${b.title}</h3>
-        <div class="art-price">${fmt(b.price)}</div>
       </article>`
     )
     .join('');
@@ -308,6 +333,7 @@ const observer = new IntersectionObserver(
 );
 document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
+buildFlutedGlass();
 renderGallery();
 renderBuilder();
 renderCrm();
