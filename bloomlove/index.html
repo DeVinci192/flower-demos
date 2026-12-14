@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BLOOMLOVE — Галерея цветов и букетов</title>
+    <meta
+      name="description"
+      content="BLOOMLOVE — свежие букеты и авторские композиции для любого повода. Витрина обновляется через Telegram-бота за 15 секунд."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content="BLOOMLOVE — Галерея цветов" />
+    <meta property="og:image" content="https://devinci192.github.io/flower-demos/bloomlove/images/hero-roses.jpg" />
+
+    <link rel="preload" as="image" href="./images/hero-roses.jpg" fetchpriority="high" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Manrope:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Minimal Top Header matching BLOOMLOVE 1:1 -->
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <button type="button" class="icon-btn" id="menu-open" aria-label="Меню">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M4 7h16M4 12h12M4 17h16" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <a href="#top" class="brand">BLOOMLOVE</a>
+
+        <div class="header-icons">
+          <a href="#catalog" class="icon-btn" aria-label="Поиск букетов">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="11" cy="11" r="6.5" />
+              <path d="M16 16l4 4" stroke-linecap="round" />
+            </svg>
+          </a>
+          <a href="#builder" class="icon-btn" aria-label="Собрать букет">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <button type="button" class="icon-btn" id="owner-header-btn" aria-label="Режим владельца: ТГ-бот и CRM">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="8" r="3.5" />
+              <path d="M5.5 19.5c1.2-3 3.7-4.5 6.5-4.5s5.3 1.5 6.5 4.5" stroke-linecap="round" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn cart-btn" id="cart-open" aria-label="Заявки">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M6 8h12l-1 11H7L6 8Z" stroke-linejoin="round" />
+              <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+            </svg>
+            <span class="cart-dot" id="header-orders-count">2</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. Editorial Hero: Giant FLOWERS + Overlapping Roses + "for you" -->
+      <section class="hero">
+        <div class="container hero-stage">
+          <h1 class="hero-wordmark" aria-label="FLOWERS for you">FLOWERS</h1>
+          <span class="hero-script" aria-hidden="true">for you</span>
+
+          <div class="hero-flower-wrap">
+            <img
+              src="./images/hero-roses.jpg"
+              alt="Нежные розовые розы BLOOMLOVE"
+              class="hero-flower-img"
+              fetchpriority="high"
+            />
+            <div class="hero-frosted-note">
+              Подберите идеальный букет для любого случая — дня рождения, юбилея, свадьбы или просто,
+              чтобы порадовать любимых
+            </div>
+          </div>
+
+          <!-- Pastel pink social circles on the left -->
+          <div class="hero-socials" aria-label="Мессенджеры">
+            <a href="#builder" class="social-dot" aria-label="Instagram / Галерея">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <rect x="4" y="4" width="16" height="16" rx="4.5" />
+                <circle cx="12" cy="12" r="3.5" />
+              </svg>
+            </a>
+            <a href="#builder" class="social-dot" aria-label="Telegram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M20 5L3.5 11.5l5.5 2 2 5.5 3-3.5 4.5 2.5L20 5Z" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#builder" class="social-dot" aria-label="VK / WhatsApp">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M5 12c0-3.9 3.1-7 7-7s7 3.1 7 7-3.1 7-7 7c-1.2 0-2.3-.3-3.3-.8L5 19l.8-3.7A6.9 6.9 0 0 1 5 12Z" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Staggered 4-Column Botanical Categories -->
+      <section class="categories-section reveal" id="categories">
+        <div class="container">
+          <div class="categories-grid" id="categories-grid">
+            <button type="button" class="cat-tile cat-offset-1" data-filter="peony">
+              <div class="cat-frame cat-sq">
+                <img src="./images/cat-peony.jpg" alt="Пионы" loading="lazy" decoding="async" />
+              </div>
+              <span class="cat-label">Пионы</span>
+            </button>
+
+            <button type="button" class="cat-tile cat-offset-2" data-filter="calla">
+              <div class="cat-frame cat-port">
+                <img src="./images/cat-calla.jpg" alt="Каллы" loading="lazy" decoding="async" />
+              </div>
+              <span class="cat-label">Каллы</span>
+            </button>
+
+            <button type="button" class="cat-tile cat-offset-3" data-filter="lily">
+              <div class="cat-frame cat-tall">
+                <img src="./images/cat-lily.jpg" alt="Лилии" loading="lazy" decoding="async" />
+              </div>
+              <span class="cat-label">Лилии</span>
+            </button>
+
+            <button type="button" class="cat-tile cat-offset-4" data-filter="all">
+              <div class="cat-frame cat-port">
+                <img src="./images/cat-crimson.jpg" alt="Все цветы" loading="lazy" decoding="async" />
+              </div>
+              <span class="cat-label">Все цветы</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Centered Editorial Banner: ГАЛЕРЕЯ ЦВЕТОВ + Pink CTA -->
+      <section class="gallery-banner reveal" id="catalog">
+        <div class="container banner-inner">
+          <h2>ГАЛЕРЕЯ ЦВЕТОВ</h2>
+          <p>
+            Вдохновляйтесь самыми красивыми композициями и свежими букетами из нашего ассортимента.
+            Посмотрите больше в каталоге — выберите идеальный букет для себя или близких!
+          </p>
+          <a href="#bouquets-row" class="pink-cta">
+            <span>В каталог</span>
+            <span class="cta-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 4. Staggered 4-Column Bouquet Showcase -->
+      <section class="bouquets-section reveal" id="bouquets-row">
+        <div class="container">
+          <div class="bouquets-grid" id="bouquets-grid"></div>
+        </div>
+      </section>
+
+      <!-- 5. Soft Editorial Bouquet Builder -->
+      <section class="builder-section reveal" id="builder">
+        <div class="container">
+          <div class="builder-head">
+            <h2>СОБЕРИТЕ БУКЕТ</h2>
+            <p>Выберите настроение, любимые цветы и бюджет — флорист соберёт композицию и пришлёт фото до отправки.</p>
+          </div>
+
+          <form id="builder-form" class="builder-grid" novalidate>
+            <div class="builder-left">
+              <div class="b-group">
+                <div class="b-label">01 · Настроение</div>
+                <div class="b-chips" id="mood-chips"></div>
+              </div>
+              <div class="b-group">
+                <div class="b-label">02 · Любимые цветы (до 3)</div>
+                <div class="b-chips" id="flower-chips"></div>
+              </div>
+              <div class="b-group">
+                <div class="b-label-row">
+                  <span class="b-label">03 · Комфортный бюджет</span>
+                  <strong class="b-budget" id="budget-val">4 500 ₽</strong>
+                </div>
+                <input id="budget-range" type="range" min="2500" max="15000" step="500" value="4500" class="b-slider" />
+              </div>
+            </div>
+
+            <div class="builder-card">
+              <div class="b-card-title">Ваш бриф флористу</div>
+              <div class="b-summary">
+                <div><span>Стиль</span><strong id="s-mood">Нежный пудровый</strong></div>
+                <div><span>Цветы</span><strong id="s-flowers">Пионы, Розы</strong></div>
+                <div class="b-sum-total"><span>Бюджет</span><strong id="s-budget">4 500 ₽</strong></div>
+              </div>
+              <div class="b-fields">
+                <input id="b-name" type="text" required placeholder="Ваше имя" />
+                <input id="b-phone" type="text" required placeholder="Телефон или Telegram" />
+                <input id="b-note" type="text" placeholder="Текст для открытки (бесплатно)" />
+                <label class="b-consent">
+                  <input type="checkbox" id="b-consent" required checked />
+                  <span>Соглашаюсь на обработку персональных данных (152-ФЗ).</span>
+                </label>
+              </div>
+              <button type="submit" class="pink-cta pink-cta-full">
+                <span>Отправить заявку флористу</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <div id="b-feedback" class="b-feedback" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Clean Blush Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong class="footer-brand">BLOOMLOVE</strong> · Свежие букеты с доставкой за 60 минут
+        </div>
+        <div class="footer-credit">Демо-версия. Подготовил DeVinchi</div>
+      </div>
+    </footer>
+
+    <!-- Floating Owner Mode Badge (TG Bot + CRM) -->
+    <button type="button" id="owner-trigger" class="owner-badge" aria-label="Режим владельца: тест ТГ-бота и CRM">
+      <span class="owner-dot" aria-hidden="true"></span>
+      <span>
+        <small>Режим владельца</small>
+        <strong>ТГ-бот + CRM</strong>
+      </span>
+      <span class="owner-count" id="owner-count">2</span>
+    </button>
+
+    <!-- Slide Menu Drawer -->
+    <div id="nav-drawer" class="drawer-backdrop drawer-left" hidden>
+      <aside class="drawer-panel">
+        <div class="drawer-head">
+          <strong class="brand">BLOOMLOVE</strong>
+          <button type="button" class="close-btn" id="menu-close" aria-label="Закрыть">×</button>
+        </div>
+        <nav class="drawer-nav">
+          <a href="#categories" data-close-menu>Категории цветов</a>
+          <a href="#catalog" data-close-menu>Галерея цветов</a>
+          <a href="#builder" data-close-menu>Собрать букет</a>
+          <button type="button" id="menu-owner-btn" class="drawer-nav-btn">Режим владельца (ТГ-бот)</button>
+        </nav>
+      </aside>
+    </div>
+
+    <!-- Quick Order Modal -->
+    <div id="order-modal" class="modal-backdrop" hidden>
+      <div class="modal-box" role="dialog" aria-modal="true">
+        <button type="button" class="close-btn" id="modal-close" aria-label="Закрыть">×</button>
+        <div class="modal-top">
+          <img id="modal-img" src="" alt="" />
+          <div>
+            <h3 id="modal-title"></h3>
+            <div id="modal-price" class="modal-price"></div>
+          </div>
+        </div>
+        <form id="modal-form" class="b-fields" novalidate>
+          <input id="m-name" type="text" required placeholder="Ваше имя" />
+          <input id="m-phone" type="text" required placeholder="Телефон или Telegram" />
+          <input id="m-note" type="text" placeholder="Открытка (бесплатно)" />
+          <label class="b-consent">
+            <input type="checkbox" id="m-consent" required checked />
+            <span>Соглашаюсь на обработку персональных данных (152-ФЗ).</span>
+          </label>
+          <button type="submit" class="pink-cta pink-cta-full">
+            <span>Оформить заказ</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Owner Mode Drawer (TG Bot + CRM) -->
+    <div id="owner-drawer" class="drawer-backdrop" hidden>
+      <aside class="drawer-panel">
+        <div class="drawer-head">
+          <div>
+            <small class="owner-eyebrow">Демо для владельца</small>
+            <h3>ТГ-бот + Мини-CRM</h3>
+          </div>
+          <button type="button" class="close-btn" id="drawer-close" aria-label="Закрыть">×</button>
+        </div>
+
+        <div class="d-tabs">
+          <button type="button" class="d-tab is-active" data-dtab="bot">Бот-витрина</button>
+          <button type="button" class="d-tab" data-dtab="crm">Заявки (<span id="crm-count">2</span>)</button>
+        </div>
+
+        <div id="dpanel-bot">
+          <p class="d-hint">
+            Флорист скидывает фото и цену в Telegram — через 15 секунд букет появляется в галерее
+            BLOOMLOVE. Попробуйте сейчас:
+          </p>
+          <form id="bot-form" class="b-fields">
+            <div class="preset-strip" id="bot-presets"></div>
+            <label class="upload-link">
+              Загрузить своё фото с телефона / ПК
+              <input type="file" id="bot-file" accept="image/*" hidden />
+            </label>
+            <input id="bot-title" type="text" required value="Нежный пион" placeholder="Название букета" />
+            <input id="bot-price" type="number" min="1000" step="100" value="4600" placeholder="Цена ₽" />
+            <button type="submit" class="pink-cta pink-cta-full">
+              <span>Выложить на витрину</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </form>
+        </div>
+
+        <div id="dpanel-crm" hidden>
+          <div id="crm-orders" class="crm-list"></div>
+        </div>
+      </aside>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
